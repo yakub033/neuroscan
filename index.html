@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroLab | AI Brain Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>NeuroLab</span>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Advanced AI-Powered Brain Activity Analysis</h1>
+                <p>Revolutionary EEG analysis platform for researchers and clinicians. Detect patterns, predict outcomes, and accelerate neurological research.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-target="92.8">0</div>
+                        <div class="stat-label">Diagnostic Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="">100</div>
+                        <div class="stat-label">Clinicians Using</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="100">01000</div>
+                        <div class="stat-label">EEG Reports Generated</div>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="register.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Start 
+                    </a>
+                    <a href="#demo" class="btn btn-outline">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="brain-visualization">
+                    <canvas id="brainCanvas"></canvas>
+                    <div class="wave-indicator">
+                        <div class="wave alpha"></div>
+                        <div class="wave beta"></div>
+                        <div class="wave theta"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Core Features</h2>
+            <p class="section-subtitle">Everything you need for advanced brain analysis</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Pattern Recognition</h3>
+                    <p>Deep learning models trained on thousands of EEG recordings for accurate pattern detection.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Analysis</h3>
+                    <p>Process EEG data in seconds with our optimized algorithms and cloud infrastructure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Compliant</h3>
+                    <p>HIPAA compliant with end-to-end encryption and secure data storage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="workflow" id="how-it-works">
+        <div class="container">
+            <h2>Simple Workflow</h2>
+            <p class="section-subtitle">Three steps from data to insights</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Enter EEG Values</h3>
+                        <p>Type or paste your EEG measurements to begin analysis.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>AI Processing</h3>
+                        <p>Our algorithms analyze the data, removing artifacts and detecting patterns.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Results</h3>
+                        <p>Receive detailed reports with visualizations and actionable insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2>Live Demo</h2>
+            <p class="section-subtitle">See NeuroLab in action</p>
+            
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <div class="control-group">
+                        <label>Alpha Waves (8-12 Hz)</label>
+                        <input type="range" min="0" max="100" value="60" class="wave-slider" data-wave="alpha">
+                    </div>
+                    <div class="control-group">
+                        <label>Beta Waves (12-30 Hz)</label>
+                        <input type="range" min="0" max="100" value="40" class="wave-slider" data-wave="beta">
+                    </div>
+                </div>
+                
+                <div class="demo-visual">
+                    <canvas id="eegGraph" width="600" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Access Hours -->
+    <section class="doctor-hours">
+        <div class="container">
+            <h2>Why Doctors Choose NeuroLab</h2>
+            <p class="section-subtitle">Advanced EEG analysis tools designed for clinical practice</p>
+            
+            <div class="doctor-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h4>Clinical Decision Support</h4>
+                    <p>Get AI-powered insights to support accurate diagnoses and treatment planning for neurological conditions.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Rapid Results</h4>
+                    <p>Process EEG data in minutes, not hours, enabling faster patient care and intervention.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>HIPAA Compliant</h4>
+                    <p>Secure, compliant platform ensuring patient data privacy and regulatory adherence.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Expert Network</h4>
+                    <p>Connect with neurologists and specialists worldwide for consultation and case discussions.</p>
+                </div>
+            </div>
+         
+            
+            <div class="availability-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Critical EEG results are available 24/7. Contact support for urgent cases.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <span>NeuroLab</span>
+                    </div>
+                    <p>Advanced EEG analysis for researchers and clinicians.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> support@neurolab.com</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 NeuroLab...</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simplified JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Counter animation
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                // Start when visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+
+            // EEG Graph
+            const canvas = document.getElementById('eegGraph');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let time = 0;
+                
+                function drawEEG() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Draw grid
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                    ctx.lineWidth = 1;
+                    
+                    // Vertical lines
+                    for (let i = 0; i < canvas.width; i += 50) {
+                        ctx.beginPath();
+                        ctx.moveTo(i, 0);
+                        ctx.lineTo(i, canvas.height);
+                        ctx.stroke();
+                    }
+                    
+                    // Horizontal lines
+                    for (let i = 0; i < canvas.height; i += 50) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, i);
+                        ctx.lineTo(canvas.width, i);
+                        ctx.stroke();
+                    }
+                    
+                    // Draw EEG wave
+                    ctx.strokeStyle = '#3b82f6';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    
+                    for (let x = 0; x < canvas.width; x++) {
+                        const y = canvas.height/2 + 
+                                 Math.sin(x * 0.05 + time) * 30 +
+                                 Math.cos(x * 0.03 + time * 1.3) * 20;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    
+                    ctx.stroke();
+                    
+                    time += 0.05;
+                    requestAnimationFrame(drawEEG);
+                }
+                
+                drawEEG();
+            }
+            
+            // Brain hero canvas animation
+            const brainCanvas = document.getElementById('brainCanvas');
+            if (brainCanvas) {
+                const ctxB = brainCanvas.getContext('2d');
+                const DPR = window.devicePixelRatio || 1;
+
+                function resizeBrain() {
+                    const w = brainCanvas.clientWidth;
+                    const h = brainCanvas.clientHeight;
+                    brainCanvas.width = Math.max(1, Math.floor(w * DPR));
+                    brainCanvas.height = Math.max(1, Math.floor(h * DPR));
+                    brainCanvas.style.width = w + 'px';
+                    brainCanvas.style.height = h + 'px';
+                    ctxB.setTransform(DPR, 0, 0, DPR, 0, 0);
+                }
+
+                let tB = 0;
+                function drawBrain() {
+                    const w = brainCanvas.clientWidth;
+                    const h = brainCanvas.clientHeight;
+                    ctxB.clearRect(0, 0, w, h);
+
+                    // Background glow
+                    const gx = ctxB.createRadialGradient(w/2, h/2, 10, w/2, h/2, Math.max(w,h));
+                    gx.addColorStop(0, 'rgba(59,130,246,0.12)');
+                    gx.addColorStop(1, 'rgba(59,130,246,0.00)');
+                    ctxB.fillStyle = gx;
+                    ctxB.fillRect(0,0,w,h);
+
+                    // Draw pulsating lobes (stylized brain)
+                    const cx = w/2, cy = h/2;
+                    const baseRadius = Math.min(w,h) * 0.22;
+                    for (let i=0;i<5;i++) {
+                        const phase = tB * 0.002 + i * 0.9;
+                        const r = baseRadius + Math.sin(phase) * (baseRadius * 0.12);
+                        ctxB.beginPath();
+                        ctxB.fillStyle = `rgba(59,130,246, ${0.08 + i*0.04})`;
+                        ctxB.ellipse(cx + Math.cos(phase)*baseRadius*0.18*(i-2), cy + Math.sin(phase)*baseRadius*0.06, r*(0.9 - i*0.08), r*(0.6 - i*0.06), phase*0.3, 0, Math.PI*2);
+                        ctxB.fill();
+                    }
+
+                    // Moving scan line
+                    const scanY = cy - baseRadius - 30 + ((tB*0.6) % (baseRadius*2 + 60));
+                    ctxB.strokeStyle = 'rgba(16,185,129,0.12)';
+                    ctxB.lineWidth = 2;
+                    ctxB.beginPath();
+                    ctxB.moveTo(cx - baseRadius*1.6, scanY);
+                    ctxB.lineTo(cx + baseRadius*1.6, scanY);
+                    ctxB.stroke();
+
+                    tB += 1;
+                    requestAnimationFrame(drawBrain);
+                }
+
+                resizeBrain();
+                window.addEventListener('resize', resizeBrain);
+                requestAnimationFrame(drawBrain);
+            }
+
+            // Slider controls
+            const sliders = document.querySelectorAll('.wave-slider');
+            sliders.forEach(slider => {
+                slider.addEventListener('input', function() {
+                    // Update wave visualization if needed
+                });
+            });
+
+            // Wave indicator micro-animations
+            const waveAlpha = document.querySelector('.wave.alpha');
+            const waveBeta = document.querySelector('.wave.beta');
+            const waveTheta = document.querySelector('.wave.theta');
+            if (waveAlpha || waveBeta || waveTheta) {
+                let tw = 0;
+                function animateWaves() {
+                    tw += 0.04;
+                    if (waveAlpha) waveAlpha.style.transform = `scaleX(${0.9 + Math.abs(Math.sin(tw)) * 0.25}) translateZ(0)`;
+                    if (waveBeta) waveBeta.style.transform = `scaleX(${0.9 + Math.abs(Math.sin(tw + 1.2)) * 0.2}) translateZ(0)`;
+                    if (waveTheta) waveTheta.style.transform = `scaleX(${0.9 + Math.abs(Math.sin(tw + 2.5)) * 0.15}) translateZ(0)`;
+                    if (waveAlpha) waveAlpha.style.opacity = `${0.6 + 0.4 * Math.abs(Math.sin(tw))}`;
+                    requestAnimationFrame(animateWaves);
+                }
+                requestAnimationFrame(animateWaves);
+            }
+
+            // Mobile menu
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuBtn) {
+                menuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

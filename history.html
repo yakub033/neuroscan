@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results & History | NeuroScan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="history-page">
+    <!-- Animated Background -->
+    <div class="history-background">
+        <div class="timeline-visual">
+            <div class="timeline-line"></div>
+            <div class="timeline-node node-1"></div>
+            <div class="timeline-node node-2"></div>
+            <div class="timeline-node node-3"></div>
+            <div class="timeline-node node-4"></div>
+            <div class="timeline-node node-5"></div>
+        </div>
+        <div class="history-particles">
+            <div class="history-particle particle-1"></div>
+            <div class="history-particle particle-2"></div>
+            <div class="history-particle particle-3"></div>
+            <div class="history-particle particle-4"></div>
+            <div class="history-particle particle-5"></div>
+        </div>
+        <div class="data-flow flow-1"></div>
+        <div class="data-flow flow-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header history-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon pulse">🧠</div>
+                <div>
+                    <div class="logo-text">NeuroScan</div>
+                    <div class="logo-subtitle">Brain Activity Analysis System</div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="history.html" class="nav-link active">
+                    <i class="fas fa-chart-line"></i> Results & History
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content history-main">
+        <div class="container">
+            <!-- Page Header -->
+         <div class="history-stats">
+    <div class="history-stat">
+        <div class="stat-icon">
+            <i class="fas fa-file-medical-alt"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value" id="totalAnalyses">0</div>
+            <div class="stat-label">Total Analyses</div>
+        </div>
+    </div>
+    <div class="history-stat">
+        <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value" id="normalAnalyses">0</div>
+            <div class="stat-label">Normal Results</div>
+        </div>
+    </div>
+
+    <div class="history-stat">
+        <div class="stat-icon">
+            <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value" id="abnormalAnalyses">0</div>
+            <div class="stat-label">Abnormal Results</div>
+        </div>
+    </div>
+    <div class="history-stat">
+        <div class="stat-icon">
+            <i class="fas fa-percentage"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value" id="avgConfidence">0%</div>
+            <div class="stat-label">Avg. Confidence</div>
+        </div>
+    </div>
+</div>
+            
+            <!-- Tabs for Latest Result vs History -->
+            <div class="results-tabs">
+                <button class="tab-btn active" data-tab="latest">Latest Analysis</button>
+                <button class="tab-btn" data-tab="history">Analysis History</button>
+            </div>
+            
+            <!-- Latest Analysis Results Section -->
+            <div class="tab-content active" id="latest-tab">
+                <div class="latest-result-container" id="latestResultContainer">
+                    <!-- Will show latest result or empty state -->
+                </div>
+            </div>
+            
+            <!-- History Section -->
+            <div class="tab-content" id="history-tab">
+                <div class="history-container">
+                    <!-- Sidebar: Filters & Actions -->
+                    <aside class="history-sidebar" aria-label="Filters and quick actions">
+                        <form id="historyFilters" class="filters-card" onsubmit="return false;">
+                            <div class="card-header">
+                                <h3><i class="fas fa-filter"></i> Filter Results</h3>
+                                <button type="button" class="clear-filters-btn" title="Clear filters">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+
+                            <div class="filters-content">
+                                <fieldset class="filter-group">
+                                    <legend class="filter-label"><i class="fas fa-chart-bar"></i> Result Type</legend>
+                                    <div class="result-filters">
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" name="resultType" value="normal" checked>
+                                            <span class="checkmark"></span>
+                                            <span class="filter-option normal"><i class="fas fa-check-circle"></i> Normal</span>
+                                        </label>
+
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" name="resultType" value="abnormal" checked>
+                                            <span class="checkmark"></span>
+                                            <span class="filter-option abnormal"><i class="fas fa-times-circle"></i> Abnormal</span>
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <div class="filter-group date-group">
+                                    <label class="filter-label"><i class="fas fa-calendar-alt"></i> Date Range</label>
+                                    <div class="date-range">
+                                        <div class="date-input">
+                                            <label for="dateFrom">From</label>
+                                            <input type="date" id="dateFrom" class="form-input">
+                                        </div>
+                                        <div class="date-input">
+                                            <label for="dateTo">To</label>
+                                            <input type="date" id="dateTo" class="form-input">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="filter-group">
+                                    <label class="filter-label"><i class="fas fa-sort-amount-down"></i> Sort By</label>
+                                    <select id="sortBy" class="form-input" aria-label="Sort results">
+                                        <option value="date-desc">Date (Newest First)</option>
+                                        <option value="date-asc">Date (Oldest First)</option>
+                                        <option value="confidence-desc">Confidence (High to Low)</option>
+                                        <option value="confidence-asc">Confidence (Low to High)</option>
+                                        <option value="name-asc">File Name (A-Z)</option>
+                                    </select>
+                                </div>
+
+                                <div class="filters-actions">
+                                    <button type="button" class="btn btn-primary apply-filters-btn"><i class="fas fa-check"></i> Apply Filters</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="quick-actions-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                            </div>
+                            <div class="quick-actions">
+                                <button class="quick-action" id="exportAllBtn" type="button"><i class="fas fa-file-export"></i><span>Export All Results</span></button>
+                                <button class="quick-action" id="deleteAllBtn" type="button"><i class="fas fa-trash-alt"></i><span>Clear History</span></button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main: Search, Views & Results -->
+                    <section class="history-content" role="main" aria-labelledby="history-heading">
+                        <div class="history-top">
+                            <div class="search-container">
+                                <label class="visually-hidden" for="historySearch">Search history</label>
+                                <div class="search-input-group">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                    <input type="text" id="historySearch" class="search-input" placeholder="Search by filename, result, or date...">
+                                    <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="table" type="button"><i class="fas fa-table"></i> Table</button>
+                                <button class="view-btn" data-view="grid" type="button"><i class="fas fa-th-large"></i> Grid</button>
+                            </div>
+                        </div>
+
+                        <div class="results-area">
+                            <!-- Table View -->
+                            <div class="results-view active" id="table-view">
+                                <div class="table-container">
+                                    <table class="data-table history-table" id="historyTable" aria-describedby="history-heading">
+                                        <thead>
+                                            <tr>
+                                                <th class="file-column"><i class="fas fa-file"></i> File Name</th>
+                                                <th class="result-column"><i class="fas fa-chart-bar"></i> Result</th>
+                                                <th class="confidence-column"><i class="fas fa-percentage"></i> Confidence</th>
+                                                <th class="date-column"><i class="fas fa-calendar"></i> Date</th>
+                                                <th class="size-column"><i class="fas fa-weight-hanging"></i> Size</th>
+                                                <th class="actions-column"><i class="fas fa-cog"></i> Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="historyTableBody">
+                                            <!-- Results will be populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Grid View -->
+                            <div class="results-view" id="grid-view">
+                                <div class="results-grid" id="resultsGrid" aria-live="polite">
+                                    <!-- Cards will be populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div class="empty-state" id="emptyState">
+                                <div class="empty-content">
+                                    <i class="fas fa-file-medical-alt"></i>
+                                    <h3>No Analysis History</h3>
+                                    <p>Upload your first EEG file to see analysis results here.</p>
+                                    <a href="entereegvalues.html" class="btn btn-primary"><i class="fas fa-keyboard"></i> Enter EEG Values</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+            <!-- Export Section -->
+            <div class="export-section">
+                <div class="export-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-download"></i> Export Results</h3>
+                        <p class="export-description">Download your analysis results in various formats for sharing, archiving, or further analysis.</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="export-options-grid">
+                            <div class="export-option-card">
+                                <div class="export-option-header">
+                                    <div class="export-icon pdf-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <h4>PDF Report</h4>
+                                </div>
+                                <p class="export-option-description">
+                                    Generate a comprehensive PDF report with analysis results, charts, and detailed findings. Perfect for sharing with colleagues or archiving.
+                                </p>
+                                <button class="btn btn-primary export-btn" data-format="pdf">
+                                    <i class="fas fa-download"></i> Export PDF
+                                </button>
+                            </div>
+
+                            <div class="export-option-card">
+                                <div class="export-option-header">
+                                    <div class="export-icon json-icon">
+                                        <i class="fas fa-file-code"></i>
+                                    </div>
+                                    <h4>JSON Data</h4>
+                                </div>
+                                <p class="export-option-description">
+                                    Export raw analysis data in JSON format for programmatic access, data analysis tools, or integration with other systems.
+                                </p>
+                                <button class="btn btn-primary export-btn" data-format="json">
+                                    <i class="fas fa-download"></i> Export JSON
+                                </button>
+                            </div>
+
+                     
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer history-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">🧠</div>
+                        <div>
+                            <div class="logo-text">NeuroScan</div>
+                            <div class="logo-subtitle">Brain Activity Analysis System</div>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Advanced EEG analysis platform for research and clinical applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Result Detail Modal -->
+    <div class="modal" id="resultDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-medical-alt"></i> Analysis Details</h2>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let allResults = [];
+            let filteredResults = [];
+            let currentView = 'table';
+            let currentTab = 'latest';
+            let latestResult = null;
+            let eegWaveformChart = null;
+            
+            // DOM Elements
+            const latestResultContainer = document.getElementById('latestResultContainer');
+            const historyTableBody = document.getElementById('historyTableBody');
+            const resultsGrid = document.getElementById('resultsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const tableView = document.getElementById('table-view');
+            const gridView = document.getElementById('grid-view');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            // Initialize the page
+            function initPage() {
+                loadAnalysisData();
+                setupEventListeners();
+                
+                // Mobile menu toggle
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const nav = document.querySelector('.nav');
+                
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        nav.classList.toggle('active');
+                    });
+                }
+                
+                // Show appropriate tab based on URL hash
+                if (window.location.hash === '#history') {
+                    switchTab('history');
+                }
+                
+                // Check if we just uploaded a file
+                checkForNewUpload();
+            }
+            
+            // Check if we just came from upload page
+            function checkForNewUpload() {
+                const justUploaded = sessionStorage.getItem('justUploaded');
+                if (justUploaded === 'true') {
+                    showMessage('EEG analysis completed successfully!', 'success');
+                    sessionStorage.removeItem('justUploaded');
+                    
+                    // Switch to latest tab if not already there
+                    if (currentTab !== 'latest') {
+                        switchTab('latest');
+                    }
+                }
+            }
+            
+            // Load analysis data - tries API first, falls back to localStorage
+            function loadAnalysisData() {
+                // First try to load from API (backend database)
+                fetch('/api/results')
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Loaded data from API:', data);
+                        
+                        if (data && data.length > 0) {
+                            // Transform API data to match frontend format
+                            allResults = data.map(item => ({
+                                id: item.id,
+                                fileName: item.file_name,
+                                result: item.result,
+                                resultType: item.result_type,
+                                confidence: item.confidence,
+                                analysisDate: item.created_at,
+                                fileSize: item.file_size || 'N/A',
+                                fileType: 'EEG Analysis',
+                                duration: 'N/A',
+                                channels: '1',
+                                samplingRate: '256 Hz',
+                                normalProb: item.normal_prob,
+                                abnormalProb: item.abnormal_prob,
+                                frequencyBands: {
+                                    delta: { power: item.delta_band },
+                                    theta: { power: item.theta_band },
+                                    alpha: { power: item.alpha_band },
+                                    beta: { power: item.beta_band },
+                                    gamma: { power: item.gamma_band }
+                                },
+                                notes: `Analysis completed with ${item.confidence}% confidence`,
+                                result: item.result,
+                                modelProbabilities: {
+                                    normal: item.normal_prob,
+                                    abnormal: item.abnormal_prob
+                                }
+                            })).sort((a, b) => new Date(b.analysisDate) - new Date(a.analysisDate));
+                            
+                            filteredResults = [...allResults];
+                            latestResult = allResults[0]; // Most recent
+                        } else {
+                            // Fall back to localStorage
+                            loadFromLocalStorage();
+                        }
+                        
+                        updateStatistics();
+                        renderLatestResult();
+                        renderHistoryResults();
+                    })
+                    .catch(error => {
+                        console.log('API not available, falling back to localStorage:', error);
+                        loadFromLocalStorage();
+                    });
+            }
+            
+            function loadFromLocalStorage() {
+                try {
+                    // Get history from localStorage
+                    const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+                    const currentResult = JSON.parse(localStorage.getItem('lastEEGResult'));
+                    
+                    // Validate and clean data
+                    const validHistory = history.filter(result => 
+                        result && 
+                        result.fileName && 
+                        result.analysisDate && 
+                        result.resultType
+                    );
+                    
+                    // Set latest result
+                    if (currentResult && validateAnalysisResult(currentResult)) {
+                        latestResult = currentResult;
+                        
+                        // Ensure latest result is in history
+                        const isInHistory = validHistory.some(r => 
+                            r.analysisDate === currentResult.analysisDate && 
+                            r.fileName === currentResult.fileName
+                        );
+                        
+                        if (!isInHistory) {
+                            validHistory.push(currentResult);
+                        }
+                    } else if (validHistory.length > 0) {
+                        // Use most recent from history if no current result
+                        latestResult = validHistory[validHistory.length - 1];
+                    } else {
+                        latestResult = null;
+                    }
+                    
+                    // Prepare all results - sort by date descending
+                    allResults = validHistory.sort((a, b) => 
+                        new Date(b.analysisDate) - new Date(a.analysisDate)
+                    );
+                    filteredResults = [...allResults];
+                    
+                    // Save cleaned history back
+                    localStorage.setItem('analysisHistory', JSON.stringify(allResults));
+                    
+                    updateStatistics();
+                    renderLatestResult();
+                    renderHistoryResults();
+                    
+                } catch (error) {
+                    console.error('Error loading analysis data:', error);
+                    showMessage('Error loading analysis history. Please try again.', 'error');
+                }
+            }
+            
+            // Validate analysis result structure
+            function validateAnalysisResult(result) {
+                if (!result || typeof result !== 'object') {
+                    console.log('Invalid result: not an object');
+                    return false;
+                }
+                
+                // Required fields
+                const requiredFields = [
+                    'fileName', 
+                    'resultType', 
+                    'result', 
+                    'confidence'
+                ];
+                
+                for (const field of requiredFields) {
+                    if (!result[field]) {
+                        console.log(`Invalid result: missing ${field}`, result);
+                        return false;
+                    }
+                }
+                
+                // Validate resultType (only normal or abnormal)
+                if (!['normal', 'abnormal'].includes(result.resultType)) {
+                    console.log('Invalid resultType:', result.resultType);
+                    return false;
+                }
+                
+                // Validate confidence is a number
+                if (typeof result.confidence !== 'number' || isNaN(result.confidence)) {
+                    console.log('Invalid confidence:', result.confidence);
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Update statistics
+            function updateStatistics() {
+                try {
+                    const total = allResults.length;
+                    const normal = allResults.filter(r => r.resultType === 'normal').length;
+                    const abnormal = total - normal;
+
+                    const validResults = allResults.filter(r => typeof r.confidence === 'number' && !isNaN(r.confidence));
+                    const avgConfidence = validResults.length > 0 ?
+                        Math.round(validResults.reduce((sum, r) => sum + r.confidence, 0) / validResults.length) : 0;
+
+                    document.getElementById('totalAnalyses').textContent = total;
+                    document.getElementById('normalAnalyses').textContent = normal;
+                    document.getElementById('abnormalAnalyses').textContent = abnormal;
+                    document.getElementById('avgConfidence').textContent = avgConfidence + '%';
+
+                    animateCounter('totalAnalyses', total);
+                    animateCounter('normalAnalyses', normal);
+                    animateCounter('abnormalAnalyses', abnormal);
+                    animateCounter('avgConfidence', avgConfidence);
+
+                    updateStatColors(normal, abnormal, avgConfidence);
+
+                    console.log('Statistics Updated:', { total, normal, abnormal, avgConfidence });
+                } catch (error) {
+                    console.error('Error updating statistics:', error);
+                    document.getElementById('totalAnalyses').textContent = '0';
+                    document.getElementById('normalAnalyses').textContent = '0';
+                    document.getElementById('abnormalAnalyses').textContent = '0';
+                    document.getElementById('avgConfidence').textContent = '0%';
+                }
+            }
+
+            // Simple counter animation
+            function animateCounter(elementId, targetValue) {
+                try {
+                    const element = document.getElementById(elementId);
+                    if (!element) {
+                        console.warn(`Element ${elementId} not found`);
+                        return;
+                    }
+                    
+                    const currentText = element.textContent;
+                    let current = 0;
+                    
+                    // Parse current value from text
+                    if (elementId === 'avgConfidence') {
+                        current = parseInt(currentText.replace('%', '')) || 0;
+                    } else {
+                        current = parseInt(currentText) || 0;
+                    }
+                    
+                    // If already at target, return
+                    if (current === targetValue) return;
+                    
+                    // Simple direct update for small differences
+                    if (Math.abs(targetValue - current) <= 5) {
+                        if (elementId === 'avgConfidence') {
+                            element.textContent = targetValue + '%';
+                        } else {
+                            element.textContent = targetValue;
+                        }
+                        return;
+                    }
+                    
+                    // Animate for larger changes
+                    const duration = 800; // ms
+                    const steps = 20;
+                    const stepTime = duration / steps;
+                    const increment = (targetValue - current) / steps;
+                    
+                    let step = 0;
+                    let currentValue = current;
+                    
+                    const update = () => {
+                        step++;
+                        currentValue += increment;
+                        
+                        if (step >= steps) {
+                            if (elementId === 'avgConfidence') {
+                                element.textContent = targetValue + '%';
+                            } else {
+                                element.textContent = targetValue;
+                            }
+                            return;
+                        }
+                        
+                        if (elementId === 'avgConfidence') {
+                            element.textContent = Math.round(currentValue) + '%';
+                        } else {
+                            element.textContent = Math.round(currentValue);
+                        }
+                        
+                        setTimeout(update, stepTime);
+                    };
+                    
+                    update();
+                } catch (error) {
+                    console.error(`Error animating counter ${elementId}:`, error);
+                    // Set final value directly on error
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        if (elementId === 'avgConfidence') {
+                            element.textContent = targetValue + '%';
+                        } else {
+                            element.textContent = targetValue;
+                        }
+                    }
+                }
+            }
+
+            // Update stat colors based on values
+            function updateStatColors(normal, abnormal, avgConfidence) {
+                try {
+                    const normalStat = document.querySelector('.history-stats .history-stat:nth-child(2)');
+                    const abnormalStat = document.querySelector('.history-stats .history-stat:nth-child(3)');
+                    const normalValue = document.getElementById('normalAnalyses');
+                    const abnormalValue = document.getElementById('abnormalAnalyses');
+                    
+                    if (normal > 0 && normalStat) {
+                        normalStat.style.setProperty('--normal-color', 'rgba(16, 185, 129, 0.2)');
+                        normalStat.style.setProperty('--normal-border-color', 'rgba(16, 185, 129, 0.3)');
+                    }
+                    if (abnormal > 0 && abnormalStat) {
+                        abnormalStat.style.setProperty('--abnormal-color', 'rgba(239, 68, 68, 0.2)');
+                        abnormalStat.style.setProperty('--abnormal-border-color', 'rgba(239, 68, 68, 0.3)');
+                        if (abnormalValue) abnormalValue.style.color = '#ef4444';
+                    }
+                    
+                } catch (e) {
+                    console.error('Error updating stat colors', e);
+                }
+            }
+            
+            // Render latest result
+            function renderLatestResult() {
+                try {
+                    if (!latestResult || !validateAnalysisResult(latestResult)) {
+                        latestResultContainer.innerHTML = `
+                            <div class="no-latest-result">
+                                <div class="no-result-icon">
+                                    <i class="fas fa-file-medical-alt"></i>
+                                </div>
+                                <h2>No Recent Analysis</h2>
+                                <p>Enter EEG values to get analysis results.</p>
+                                <a href="entereegvalues.html" class="btn btn-primary">
+                                    <i class="fas fa-keyboard"></i> Enter EEG Values
+                                </a>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    latestResultContainer.innerHTML = `
+                        <div class="latest-result-details">
+                            <!-- File Information -->
+                            <div class="result-card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-file-medical-alt"></i> EEG File Information</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="file-info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">File Name:</span>
+                                            <span class="info-value">${escapeHtml(latestResult.fileName || 'N/A')}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">File Size:</span>
+                                            <span class="info-value">${escapeHtml(String(latestResult.fileSize || latestResult.size || '0 B'))}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">File Type:</span>
+                                            <span class="info-value">${escapeHtml(latestResult.fileType || 'Manual EEG Entry')}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Analysis Date:</span>
+                                            <span class="info-value">${formatDate(latestResult.analysisDate)}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Duration:</span>
+                                            <span class="info-value">${escapeHtml(latestResult.duration || 'N/A')}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Channels:</span>
+                                            <span class="info-value">${latestResult.channels || 'N/A'}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Sampling Rate:</span>
+                                            <span class="info-value">${escapeHtml(latestResult.samplingRate || 'N/A')}</span>
+                                        </div>
+                                        ${latestResult.patientId ? `
+                                        <div class="info-item">
+                                            <span class="info-label">Patient ID:</span>
+                                            <span class="info-value">${escapeHtml(latestResult.patientId)}</span>
+                                        </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Analysis Result -->
+                            <div class="result-card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-clipboard-check"></i> Analysis Result</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="result-display">
+                                        ${getResultDisplayHTML(latestResult)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Confidence Score -->
+                            <div class="result-card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-percentage"></i> Confidence Score</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="confidence-display">
+                                        ${getConfidenceDisplayHTML(latestResult)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Frequency Analysis -->
+                            <div class="result-card large">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-chart-bar"></i> Frequency Band Analysis</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="frequency-analysis">
+                                        ${getFrequencyAnalysisHTML(latestResult)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Waveform Visualization -->
+                            <div class="result-card large">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-wave-square"></i> EEG Waveform</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="waveform-visualization">
+                                        <canvas id="eegWaveformChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Findings & Recommendations -->
+                            <div class="result-card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-exclamation-triangle"></i> Findings & Recommendations</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="findings-content">
+                                        ${getFindingsHTML(latestResult)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="result-card">
+                                <div class="card-body">
+                                    <div class="latest-result-actions">
+                                        <button class="btn btn-primary" onclick="downloadResult('${latestResult.analysisDate}')">
+                                            <i class="fas fa-download"></i> Download Full Report
+                                        </button>
+                                        <button class="btn btn-outline" onclick="addToFavorites('${latestResult.analysisDate}')">
+                                            <i class="fas fa-star"></i> Add to Favorites
+                                        </button>
+                                        <button class="btn btn-outline" onclick="shareResult('${latestResult.analysisDate}')">
+                                            <i class="fas fa-share-alt"></i> Share Results
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Draw waveform chart
+                    drawWaveformChart(latestResult);
+                    
+                } catch (error) {
+                    console.error('Error rendering latest result:', error);
+                    latestResultContainer.innerHTML = `
+                        <div class="error-state">
+                            <div class="error-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h2>Error Loading Analysis</h2>
+                            <p>There was an error loading the analysis results.</p>
+                            <button class="btn btn-outline" onclick="loadAnalysisData()">
+                                <i class="fas fa-redo"></i> Retry
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Render history results
+            function renderHistoryResults() {
+                try {
+                    // Show/hide empty state
+                    if (filteredResults.length === 0) {
+                        emptyState.style.display = 'flex';
+                        tableView.style.display = 'none';
+                        gridView.style.display = 'none';
+                        return;
+                    } else {
+                        emptyState.style.display = 'none';
+                    }
+                    
+                    // Render based on current view
+                    if (currentView === 'table') {
+                        renderTableView();
+                        tableView.style.display = 'block';
+                        gridView.style.display = 'none';
+                    } else {
+                        renderGridView();
+                        tableView.style.display = 'none';
+                        gridView.style.display = 'grid';
+                    }
+                } catch (error) {
+                    console.error('Error rendering history results:', error);
+                }
+            }
+            
+            // Render table view
+            function renderTableView() {
+                try {
+                    historyTableBody.innerHTML = '';
+                    
+                    filteredResults.forEach(result => {
+                        const row = document.createElement('tr');
+                        row.className = `result-row ${result.resultType}`;
+                        row.setAttribute('data-id', result.analysisDate);
+                        row.setAttribute('data-result-type', result.resultType);
+                        
+                        // Safe access to fields with defaults
+                        const channels = result.channels || 'N/A';
+                        const samplingRate = result.samplingRate || 'N/A';
+                        const fileSize = result.fileSize || result.size || '0 B';
+                        
+                        row.innerHTML = `
+                            <td class="file-column">
+                                <div class="file-info">
+                                    <div class="file-icon ${getFileIconClass(result.fileName)}">
+                                        <i class="${getFileIcon(result.fileName)}"></i>
+                                    </div>
+                                    <div class="file-details">
+                                        <div class="file-name" title="${escapeHtml(result.fileName)}">${escapeHtml(truncateText(result.fileName, 30))}</div>
+                                        <div class="file-meta">${channels} channels • ${samplingRate}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="result-column">
+                                <span class="result-badge ${result.resultType}">
+                                    <i class="${getResultIcon(result.resultType)}"></i>
+                                    ${escapeHtml(result.result)}
+                                </span>
+                            </td>
+                            <td class="confidence-column">
+                                <div class="confidence-display">
+                                    <div class="confidence-value">${result.confidence}%</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" style="width: ${result.confidence}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="date-column">
+                                <div class="date-display">
+                                    <div class="date-value">${formatDate(result.analysisDate)}</div>
+                                    <div class="time-ago">${getTimeAgo(result.analysisDate)}</div>
+                                </div>
+                            </td>
+                            <td class="size-column">
+                                ${escapeHtml(String(fileSize))}
+                            </td>
+                            <td class="actions-column">
+                                <div class="action-buttons">
+                                    <button class="action-btn view-btn" data-date="${result.analysisDate}" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="action-btn download-btn" data-date="${result.analysisDate}" title="Download">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="action-btn delete-btn" data-date="${result.analysisDate}" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        `;
+                        
+                        historyTableBody.appendChild(row);
+                    });
+                } catch (error) {
+                    console.error('Error rendering table view:', error);
+                }
+            }
+            
+            // Render grid view
+            function renderGridView() {
+                try {
+                    resultsGrid.innerHTML = '';
+                    
+                    filteredResults.forEach(result => {
+                        const card = document.createElement('div');
+                        card.className = `result-card-grid ${result.resultType}`;
+                        card.setAttribute('data-id', result.analysisDate);
+                        card.setAttribute('data-result-type', result.resultType);
+                        
+                        card.innerHTML = `
+                            <div class="card-header">
+                                <div class="file-icon-large ${getFileIconClass(result.fileName)}">
+                                    <i class="${getFileIcon(result.fileName)}"></i>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="card-action-btn view-btn" data-date="${result.analysisDate}" title="View Details">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="file-name" title="${escapeHtml(result.fileName)}">${escapeHtml(truncateText(result.fileName, 25))}</h3>
+                                <div class="file-meta">
+                                    <span class="meta-item">
+                                        <i class="fas fa-clock"></i> ${escapeHtml(result.duration)}
+                                    </span>
+                                    <span class="meta-item">
+                                        <i class="fas fa-wave-square"></i> ${result.channels} channels
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="result-info">
+                                    <span class="result-badge ${result.resultType}">
+                                        ${escapeHtml(result.result)}
+                                    </span>
+                                    <div class="confidence-value">${result.confidence}%</div>
+                                </div>
+                                <div class="card-date">${formatDateShort(result.analysisDate)}</div>
+                            </div>
+                        `;
+                        
+                        resultsGrid.appendChild(card);
+                    });
+                } catch (error) {
+                    console.error('Error rendering grid view:', error);
+                }
+            }
+            
+            // Setup event listeners
+            function setupEventListeners() {
+                // Tab switching
+                tabBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const tabName = this.getAttribute('data-tab');
+                        switchTab(tabName);
+                    });
+                });
+                
+                // View toggle buttons
+                document.querySelectorAll('.view-btn[data-view]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.view-btn[data-view]').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        currentView = this.getAttribute('data-view');
+                        renderHistoryResults();
+                    });
+                });
+                
+                // Apply filters button
+                document.querySelector('.apply-filters-btn').addEventListener('click', applyFilters);
+                
+                // Clear filters button
+                document.querySelector('.clear-filters-btn').addEventListener('click', clearFilters);
+                
+                // Export all button
+                document.getElementById('exportAllBtn').addEventListener('click', exportAllResults);
+                
+                // Delete all button
+                document.getElementById('deleteAllBtn').addEventListener('click', clearHistory);
+                
+                // Export buttons
+                document.querySelectorAll('.export-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const format = this.getAttribute('data-format');
+                        exportResults(format);
+                    });
+                });
+                
+                // Search functionality
+                const searchInput = document.getElementById('historySearch');
+                searchInput.addEventListener('input', debounce(performSearch, 300));
+                
+                // Clear search button
+                document.getElementById('clearSearch').addEventListener('click', () => {
+                    searchInput.value = '';
+                    performSearch();
+                });
+                
+                // Modal close button
+                document.querySelector('.modal-close').addEventListener('click', closeModal);
+                
+                // Close modal when clicking outside
+                document.getElementById('resultDetailModal').addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+                
+                // Event delegation for dynamic elements
+                document.addEventListener('click', function(e) {
+                    // View button click
+                    if (e.target.classList.contains('view-btn') || 
+                        e.target.closest('.view-btn')) {
+                        
+                        const btn = e.target.classList.contains('view-btn') ? 
+                            e.target : e.target.closest('.view-btn');
+                        const analysisDate = btn.getAttribute('data-date');
+                        if (analysisDate) openResultDetail(analysisDate);
+                    }
+                    
+                    // Download button click
+                    if (e.target.classList.contains('download-btn') || 
+                        e.target.closest('.download-btn')) {
+                        
+                        const btn = e.target.classList.contains('download-btn') ? 
+                            e.target : e.target.closest('.download-btn');
+                        const analysisDate = btn.getAttribute('data-date');
+                        if (analysisDate) downloadResult(analysisDate);
+                    }
+                    
+                    // Delete button click
+                    if (e.target.classList.contains('delete-btn') || 
+                        e.target.closest('.delete-btn')) {
+                        
+                        const btn = e.target.classList.contains('delete-btn') ? 
+                            e.target : e.target.closest('.delete-btn');
+                        const analysisDate = btn.getAttribute('data-date');
+                        if (analysisDate) deleteResult(analysisDate);
+                    }
+                });
+                
+                // Handle date input changes
+                document.getElementById('dateFrom').addEventListener('change', applyFilters);
+                document.getElementById('dateTo').addEventListener('change', applyFilters);
+                
+                // Handle checkbox changes
+                document.querySelectorAll('input[name="resultType"]').forEach(cb => {
+                    cb.addEventListener('change', applyFilters);
+                });
+                
+                // Handle sort changes
+                document.getElementById('sortBy').addEventListener('change', applyFilters);
+            }
+            
+            // Switch between tabs
+            function switchTab(tabName) {
+                try {
+                    currentTab = tabName;
+                    
+                    // Update tab buttons
+                    tabBtns.forEach(btn => {
+                        btn.classList.remove('active');
+                        if (btn.getAttribute('data-tab') === tabName) {
+                            btn.classList.add('active');
+                        }
+                    });
+                    
+                    // Update tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${tabName}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // Update URL hash
+                    window.location.hash = tabName === 'latest' ? '' : '#history';
+                    
+                    // If switching to latest tab, ensure latest result is up to date
+                    if (tabName === 'latest') {
+                        renderLatestResult();
+                    }
+                } catch (error) {
+                    console.error('Error switching tabs:', error);
+                }
+            }
+            
+            // Apply filters
+            function applyFilters() {
+                try {
+                    // Get filter values
+                    const dateFrom = document.getElementById('dateFrom').value;
+                    const dateTo = document.getElementById('dateTo').value;
+                    const selectedResultTypes = Array.from(document.querySelectorAll('input[name="resultType"]:checked'))
+                        .map(cb => cb.value);
+                    const sortBy = document.getElementById('sortBy').value;
+                    
+                    // Apply filters
+                    filteredResults = allResults.filter(result => {
+                        // Date filter
+                        if (dateFrom && result.analysisDate < dateFrom) return false;
+                        if (dateTo && result.analysisDate > dateTo) return false;
+                        
+                        // Result type filter
+                        if (selectedResultTypes.length > 0 && !selectedResultTypes.includes(result.resultType)) {
+                            return false;
+                        }
+                        
+                        return true;
+                    });
+                    
+                    // Apply sorting
+                    applySorting(sortBy);
+                    
+                    renderHistoryResults();
+                    
+                    if (filteredResults.length < allResults.length) {
+                        showMessage(`Showing ${filteredResults.length} of ${allResults.length} results`, 'info');
+                    }
+                } catch (error) {
+                    console.error('Error applying filters:', error);
+                    showMessage('Error applying filters', 'error');
+                }
+            }
+            
+            // Apply sorting
+            function applySorting(sortBy) {
+                try {
+                    switch(sortBy) {
+                        case 'date-desc':
+                            filteredResults.sort((a, b) => new Date(b.analysisDate) - new Date(a.analysisDate));
+                            break;
+                        case 'date-asc':
+                            filteredResults.sort((a, b) => new Date(a.analysisDate) - new Date(b.analysisDate));
+                            break;
+                        case 'confidence-desc':
+                            filteredResults.sort((a, b) => b.confidence - a.confidence);
+                            break;
+                        case 'confidence-asc':
+                            filteredResults.sort((a, b) => a.confidence - b.confidence);
+                            break;
+                        case 'name-asc':
+                            filteredResults.sort((a, b) => a.fileName.localeCompare(b.fileName));
+                            break;
+                    }
+                } catch (error) {
+                    console.error('Error applying sorting:', error);
+                }
+            }
+            
+            // Clear all filters
+            function clearFilters() {
+                try {
+                    // Reset form inputs
+                    document.getElementById('dateFrom').value = '';
+                    document.getElementById('dateTo').value = '';
+                    
+                    // Reset checkboxes
+                    document.querySelectorAll('input[name="resultType"]').forEach(cb => cb.checked = true);
+                    
+                    // Reset search
+                    document.getElementById('historySearch').value = '';
+                    
+                    // Reset sort to default
+                    document.getElementById('sortBy').value = 'date-desc';
+                    
+                    // Reset to all results
+                    filteredResults = [...allResults];
+                    renderHistoryResults();
+                    
+                    showMessage('All filters cleared', 'info');
+                } catch (error) {
+                    console.error('Error clearing filters:', error);
+                }
+            }
+            
+            // Perform search
+            function performSearch() {
+                try {
+                    const searchTerm = document.getElementById('historySearch').value.toLowerCase();
+                    
+                    if (!searchTerm) {
+                        filteredResults = [...allResults];
+                    } else {
+                        filteredResults = allResults.filter(result => {
+                            return (
+                                result.fileName.toLowerCase().includes(searchTerm) ||
+                                result.result.toLowerCase().includes(searchTerm) ||
+                                (result.patientId && result.patientId.toLowerCase().includes(searchTerm)) ||
+                                formatDate(result.analysisDate).toLowerCase().includes(searchTerm) ||
+                                (result.notes && result.notes.toLowerCase().includes(searchTerm)) ||
+                                (result.tags && result.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+                            );
+                        });
+                    }
+                    
+                    renderHistoryResults();
+                } catch (error) {
+                    console.error('Error performing search:', error);
+                }
+            }
+            
+            // Open result detail modal
+            function openResultDetail(analysisDate) {
+                try {
+                    const result = allResults.find(r => r.analysisDate === analysisDate);
+                    if (!result) {
+                        showMessage('Analysis result not found', 'error');
+                        return;
+                    }
+                    
+                    const modalBody = document.getElementById('modalBody');
+                    modalBody.innerHTML = `
+                        <div class="modal-result-details">
+                            <div class="detail-header">
+                                <div class="detail-file-info">
+                                    <div class="file-icon-large ${getFileIconClass(result.fileName)}">
+                                        <i class="${getFileIcon(result.fileName)}"></i>
+                                    </div>
+                                    <div class="file-details">
+                                        <h3>${escapeHtml(result.fileName)}</h3>
+                                        <div class="file-meta">
+                                            <span class="meta-item">
+                                                <i class="fas fa-calendar"></i> ${formatDate(result.analysisDate)}
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="fas fa-weight-hanging"></i> ${escapeHtml(result.fileSize)}
+                                            </span>
+                                            ${result.patientId ? `
+                                            <span class="meta-item">
+                                                <i class="fas fa-user-injured"></i> ${escapeHtml(result.patientId)}
+                                            </span>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="detail-result">
+                                    <span class="result-badge large ${result.resultType}">
+                                        <i class="${getResultIcon(result.resultType)}"></i>
+                                        ${escapeHtml(result.result)}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-grid">
+                                <div class="detail-section">
+                                    <h4><i class="fas fa-info-circle"></i> Analysis Information</h4>
+                                    <div class="detail-info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">Duration:</span>
+                                            <span class="info-value">${escapeHtml(result.duration)}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Channels:</span>
+                                            <span class="info-value">${result.channels}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Sampling Rate:</span>
+                                            <span class="info-value">${escapeHtml(result.samplingRate)}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Confidence Score:</span>
+                                            <span class="info-value">${result.confidence}%</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Analysis Method:</span>
+                                            <span class="info-value">${escapeHtml(result.analysisMethod || 'Standard Analysis')}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h4><i class="fas fa-clipboard"></i> Findings</h4>
+                                    <div class="detail-notes">
+                                        <p>${escapeHtml(result.notes)}</p>
+                                    </div>
+                                    ${result.tags && result.tags.length > 0 ? `
+                                    <div class="detail-tags">
+                                        ${result.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4><i class="fas fa-chart-bar"></i> Frequency Analysis</h4>
+                                <div class="frequency-analysis-modal">
+                                    ${Object.entries(result.frequencyBands || {}).map(([band, data]) => `
+                                        <div class="frequency-band-modal">
+                                            <div class="band-name">${band.charAt(0).toUpperCase() + band.slice(1)}</div>
+                                            <div class="band-power">${data.power ? data.power.toFixed(1) : '0.0'} μV²</div>
+                                            ${data.dominant ? '<span class="dominant-indicator">Dominant</span>' : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            ${result.anomalies && result.anomalies.length > 0 ? `
+                                <div class="detail-section">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> Detected Anomalies</h4>
+                                    <ul class="anomalies-list">
+                                        ${result.anomalies.map(anomaly => `<li>${escapeHtml(anomaly)}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                            
+                            ${result.recommendations && result.recommendations.length > 0 ? `
+                                <div class="detail-section">
+                                    <h4><i class="fas fa-clipboard-list"></i> Recommendations</h4>
+                                    <ul class="recommendations-list">
+                                        ${result.recommendations.map(rec => `<li>${escapeHtml(rec)}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="detail-actions">
+                                <button class="btn btn-primary" onclick="downloadResult('${result.analysisDate}')">
+                                    <i class="fas fa-download"></i> Download Report
+                                </button>
+                                <button class="btn btn-outline" onclick="closeModal()">
+                                    <i class="fas fa-times"></i> Close
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Show modal
+                    document.getElementById('resultDetailModal').style.display = 'flex';
+                } catch (error) {
+                    console.error('Error opening result detail:', error);
+                    showMessage('Error loading analysis details', 'error');
+                }
+            }
+            
+            // Close modal
+            function closeModal() {
+                document.getElementById('resultDetailModal').style.display = 'none';
+            }
+            
+            // Download result
+            function downloadResult(analysisDate) {
+                try {
+                    const result = allResults.find(r => r.analysisDate === analysisDate);
+                    if (!result) {
+                        showMessage('Analysis result not found', 'error');
+                        return;
+                    }
+                    
+                    const jsonString = JSON.stringify(result, null, 2);
+                    const blob = new Blob([jsonString], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `eeg-analysis-${formatFileName(result.fileName)}-${formatDateForFilename(result.analysisDate)}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showMessage(`Downloaded analysis report for ${result.fileName}`, 'success');
+                } catch (error) {
+                    console.error('Error downloading result:', error);
+                    showMessage('Error downloading analysis report', 'error');
+                }
+            }
+            
+            // Delete individual result
+            function deleteResult(analysisDate) {
+                if (!confirm('Are you sure you want to delete this analysis result?')) {
+                    return;
+                }
+                
+                try {
+                    // Remove from allResults
+                    allResults = allResults.filter(r => r.analysisDate !== analysisDate);
+                    
+                    // Update filteredResults
+                    filteredResults = filteredResults.filter(r => r.analysisDate !== analysisDate);
+                    
+                    // Update localStorage
+                    localStorage.setItem('analysisHistory', JSON.stringify(allResults));
+                    
+                    // Update latest result if it was deleted
+                    if (latestResult && latestResult.analysisDate === analysisDate) {
+                        latestResult = allResults.length > 0 ? allResults[0] : null;
+                    }
+                    
+                    // Update UI
+                    updateStatistics();
+                    renderLatestResult();
+                    renderHistoryResults();
+                    
+                    showMessage('Analysis result deleted', 'success');
+                } catch (error) {
+                    console.error('Error deleting result:', error);
+                    showMessage('Error deleting analysis result', 'error');
+                }
+            }
+            
+            // Export all results
+            function exportAllResults() {
+                try {
+                    if (allResults.length === 0) {
+                        showMessage('No results to export', 'warning');
+                        return;
+                    }
+                    
+                    const exportData = {
+                        exportDate: new Date().toISOString(),
+                        totalAnalyses: allResults.length,
+                        statistics: {
+                            normal: allResults.filter(r => r.resultType === 'normal').length,
+                            abnormal: allResults.filter(r => r.resultType === 'abnormal').length,
+                            avgConfidence: Math.round(allResults.reduce((sum, r) => sum + r.confidence, 0) / allResults.length)
+                        },
+                        analyses: allResults
+                    };
+                    
+                    const jsonString = JSON.stringify(exportData, null, 2);
+                    const blob = new Blob([jsonString], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `eeg-analysis-history-${new Date().toISOString().split('T')[0]}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showMessage(`Exported ${allResults.length} analysis results`, 'success');
+                } catch (error) {
+                    console.error('Error exporting results:', error);
+                    showMessage('Error exporting analysis results', 'error');
+                }
+            }
+            
+            // Export results in different formats
+            function exportResults(format) {
+                const dataToExport = latestResult || (allResults.length > 0 ? allResults[0] : null);
+
+                if (!dataToExport) {
+                    showMessage('No results to export', 'warning');
+                    return;
+                }
+
+                try {
+                    let message = '';
+
+                    switch(format) {
+                        case 'pdf':
+                            generatePDFReport(dataToExport);
+                            break;
+                        case 'json':
+                            downloadResult(dataToExport.analysisDate);
+                            return;
+                        case 'image':
+                            message = 'Saving charts as images... (In a real application, this would save chart images)';
+                            showMessage(message, 'info');
+                            // In a real app, you would save the chart canvas as an image
+                            break;
+                    }
+                } catch (error) {
+                    console.error('Error exporting results:', error);
+                    showMessage('Error exporting results', 'error');
+                }
+            }
+
+            // Generate PDF report
+            function generatePDFReport(result) {
+                try {
+                    showMessage('Generating PDF report...', 'info');
+
+                    // Create new PDF document
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+
+                    // Set up colors and fonts
+                    const primaryColor = [59, 130, 246]; // Blue
+                    const successColor = [16, 185, 129]; // Green
+                    const warningColor = [245, 158, 11]; // Orange
+                    const dangerColor = [239, 68, 68]; // Red
+
+                    // Title
+                    doc.setFontSize(20);
+                    doc.setTextColor(...primaryColor);
+                    doc.text('NeuroScan EEG Analysis Report', 20, 30);
+
+                    // Subtitle
+                    doc.setFontSize(12);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text('Brain Activity Analysis System', 20, 40);
+
+                    // Analysis Date
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+                    doc.text(`Analysis Date: ${formatDate(result.analysisDate)}`, 20, 55);
+
+                    // File Information Section
+                    doc.setFontSize(14);
+                    doc.setTextColor(...primaryColor);
+                    doc.text('File Information', 20, 70);
+
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+                    let yPos = 80;
+                    doc.text(`File Name: ${result.fileName}`, 20, yPos);
+                    yPos += 8;
+                    doc.text(`File Size: ${result.fileSize}`, 20, yPos);
+                    yPos += 8;
+                    doc.text(`File Type: ${result.fileType || 'Unknown'}`, 20, yPos);
+                    yPos += 8;
+                    doc.text(`Duration: ${result.duration}`, 20, yPos);
+                    yPos += 8;
+                    doc.text(`Channels: ${result.channels}`, 20, yPos);
+                    yPos += 8;
+                    doc.text(`Sampling Rate: ${result.samplingRate}`, 20, yPos);
+                    if (result.patientId) {
+                        yPos += 8;
+                        doc.text(`Patient ID: ${result.patientId}`, 20, yPos);
+                    }
+
+                    // Analysis Result Section
+                    yPos += 20;
+                    doc.setFontSize(14);
+                    doc.setTextColor(...primaryColor);
+                    doc.text('Analysis Result', 20, yPos);
+
+                    yPos += 10;
+                    doc.setFontSize(12);
+
+                    // Set color based on result type
+                    let resultColor = successColor;
+                    if (result.resultType === 'abnormal') resultColor = dangerColor;
+
+                    doc.setTextColor(...resultColor);
+                    doc.text(`Result: ${result.result}`, 20, yPos);
+
+                    yPos += 10;
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+                    doc.text(`Confidence Score: ${result.confidence}%`, 20, yPos);
+
+                    // Findings
+                    yPos += 15;
+                    doc.setFontSize(12);
+                    doc.setTextColor(...primaryColor);
+                    doc.text('Findings', 20, yPos);
+
+                    yPos += 10;
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+
+                    // Split findings text into lines
+                    const findingsLines = doc.splitTextToSize(result.notes, 170);
+                    doc.text(findingsLines, 20, yPos);
+
+                    yPos += findingsLines.length * 5 + 10;
+
+                    // Frequency Analysis
+                    if (result.frequencyBands) {
+                        doc.setFontSize(12);
+                        doc.setTextColor(...primaryColor);
+                        doc.text('Frequency Band Analysis', 20, yPos);
+
+                        yPos += 10;
+                        doc.setFontSize(10);
+                        doc.setTextColor(0, 0, 0);
+
+                        const bands = ['delta', 'theta', 'alpha', 'beta', 'gamma'];
+                        const bandNames = ['Delta (0.5-4 Hz)', 'Theta (4-8 Hz)', 'Alpha (8-12 Hz)', 'Beta (12-30 Hz)', 'Gamma (30-100 Hz)'];
+
+                        bands.forEach((band, index) => {
+                            const bandData = result.frequencyBands[band];
+                            if (bandData) {
+                                const power = bandData.power ? bandData.power.toFixed(1) : '0.0';
+                                const dominant = bandData.dominant ? ' (Dominant)' : '';
+                                doc.text(`${bandNames[index]}: ${power} μV²${dominant}`, 20, yPos);
+                                yPos += 6;
+                            }
+                        });
+                    }
+
+                    // Anomalies
+                    if (result.anomalies && result.anomalies.length > 0) {
+                        yPos += 10;
+                        doc.setFontSize(12);
+                        doc.setTextColor(...dangerColor);
+                        doc.text('Detected Anomalies', 20, yPos);
+
+                        yPos += 10;
+                        doc.setFontSize(10);
+                        doc.setTextColor(0, 0, 0);
+
+                        result.anomalies.forEach(anomaly => {
+                            doc.text(`• ${anomaly}`, 25, yPos);
+                            yPos += 6;
+                        });
+                    }
+
+                    // Recommendations
+                    if (result.recommendations && result.recommendations.length > 0) {
+                        yPos += 10;
+                        doc.setFontSize(12);
+                        doc.setTextColor(...warningColor);
+                        doc.text('Recommendations', 20, yPos);
+
+                        yPos += 10;
+                        doc.setFontSize(10);
+                        doc.setTextColor(0, 0, 0);
+
+                        result.recommendations.forEach(rec => {
+                            doc.text(`• ${rec}`, 25, yPos);
+                            yPos += 6;
+                        });
+                    }
+
+                    // Footer
+                    const pageHeight = doc.internal.pageSize.height;
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text('Generated by NeuroScan - Brain Activity Analysis System', 20, pageHeight - 20);
+                    doc.text(`Report generated on ${new Date().toLocaleDateString()}`, 20, pageHeight - 10);
+
+                    // Save the PDF
+                    const fileName = `eeg-analysis-${formatFileName(result.fileName)}-${formatDateForFilename(result.analysisDate)}.pdf`;
+                    doc.save(fileName);
+
+                    showMessage('PDF report downloaded successfully!', 'success');
+
+                } catch (error) {
+                    console.error('Error generating PDF:', error);
+                    showMessage('Error generating PDF report', 'error');
+                }
+            }
+            
+            // Clear history
+            function clearHistory() {
+                if (allResults.length === 0) return;
+                
+                if (confirm(`Are you sure you want to clear all ${allResults.length} analysis results? This action cannot be undone.`)) {
+                    try {
+                        localStorage.removeItem('analysisHistory');
+                        localStorage.removeItem('lastEEGResult');
+                        allResults = [];
+                        filteredResults = [];
+                        latestResult = null;
+                        updateStatistics();
+                        renderLatestResult();
+                        renderHistoryResults();
+                        showMessage('Analysis history cleared', 'success');
+                    } catch (error) {
+                        console.error('Error clearing history:', error);
+                        showMessage('Error clearing history', 'error');
+                    }
+                }
+            }
+            
+            // Draw waveform chart
+            function drawWaveformChart(data) {
+                try {
+                    const canvas = document.getElementById('eegWaveformChart');
+                    if (!canvas) return;
+                    
+                    // Destroy existing chart if it exists
+                    if (eegWaveformChart) {
+                        eegWaveformChart.destroy();
+                    }
+                    
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Generate sample EEG data
+                    const timePoints = [];
+                    const channelData = [];
+                    
+                    for (let i = 0; i < 100; i++) {
+                        timePoints.push(i / 10); // 10 seconds of data
+                        
+                        // Generate realistic EEG-like signal
+                        const signal = 
+                            Math.sin(i * 0.3) * 0.5 +  // Delta
+                            Math.sin(i * 1.2) * 0.7 +  // Theta
+                            Math.sin(i * 2.5) * 1.0 +  // Alpha
+                            Math.sin(i * 5.0) * 0.8 +  // Beta
+                            Math.sin(i * 10.0) * 0.3 + // Gamma
+                            (Math.random() - 0.5) * 0.2; // Noise
+                        
+                        channelData.push(signal);
+                    }
+                    
+                    eegWaveformChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: timePoints,
+                            datasets: [{
+                                label: 'EEG Signal (μV)',
+                                data: channelData,
+                                borderColor: '#3b82f6',
+                                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 0
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Time (seconds)'
+                                    },
+                                    grid: {
+                                        color: 'rgba(0, 0, 0, 0.1)'
+                                    }
+                                },
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Amplitude (μV)'
+                                    },
+                                    grid: {
+                                        color: 'rgba(0, 0, 0, 0.1)'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: true
+                                },
+                                tooltip: {
+                                    mode: 'index',
+                                    intersect: false
+                                }
+                            }
+                        }
+                    });
+                } catch (error) {
+                    console.error('Error drawing waveform chart:', error);
+                }
+            }
+            
+            // Helper functions for HTML generation
+            function getResultDisplayHTML(result) {
+                let resultIcon = 'fa-check-circle';
+                let resultColor = '#10b981';
+                
+                if (result.resultType === 'abnormal') {
+                    resultIcon = 'fa-times-circle';
+                    resultColor = '#ef4444';
+                }
+                
+                return `
+                    <div class="result-main-display">
+                        <div class="result-icon" style="color: ${resultColor};">
+                            <i class="fas ${resultIcon}"></i>
+                        </div>
+                        <div class="result-content">
+                            <h2 class="result-text" style="color: ${resultColor};">${escapeHtml(result.result)}</h2>
+                            <p class="result-description">${escapeHtml(result.notes)}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function getConfidenceDisplayHTML(result) {
+                let confidenceColor = '#10b981';
+                if (result.confidence < 70) confidenceColor = '#ef4444';
+                else if (result.confidence < 85) confidenceColor = '#f59e0b';
+                
+                return `
+                    <div class="confidence-score">
+                        <div class="score-circle">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="${confidenceColor}" 
+                                        stroke-width="12" stroke-linecap="round" 
+                                        stroke-dasharray="${2 * Math.PI * 54}" 
+                                        stroke-dashoffset="${2 * Math.PI * 54 * (1 - result.confidence / 100)}"/>
+                            </svg>
+                            <div class="score-value">${result.confidence}%</div>
+                        </div>
+                        <div class="confidence-description">
+                            <p>AI model confidence in the analysis results.</p>
+                            <div class="confidence-level">
+                                <span class="level-dot" style="background-color: ${confidenceColor};"></span>
+                                <span>${getConfidenceLevel(result.confidence)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function getFrequencyAnalysisHTML(result) {
+                const bands = [
+                    { name: 'Delta', key: 'delta', range: '0.5-4 Hz', color: '#3b82f6' },
+                    { name: 'Theta', key: 'theta', range: '4-8 Hz', color: '#8b5cf6' },
+                    { name: 'Alpha', key: 'alpha', range: '8-12 Hz', color: '#10b981' },
+                    { name: 'Beta', key: 'beta', range: '12-30 Hz', color: '#f59e0b' },
+                    { name: 'Gamma', key: 'gamma', range: '30-100 Hz', color: '#ef4444' }
+                ];
+                
+                let bandsHTML = '';
+                
+                bands.forEach(band => {
+                    const bandData = result.frequencyBands?.[band.key] || { power: 0, dominant: false };
+                    const power = bandData.power ? bandData.power.toFixed(1) : '0.0';
+                    const isDominant = bandData.dominant || false;
+                    
+                    bandsHTML += `
+                        <div class="frequency-band">
+                            <div class="band-header">
+                                <h4>${band.name} <span class="band-range">${band.range}</span></h4>
+                                <span class="band-power">${power} μV²</span>
+                            </div>
+                            <div class="band-visual">
+                                <div class="band-bar">
+                                    <div class="band-fill" style="width: ${Math.min(parseFloat(power), 100)}%; background-color: ${band.color};"></div>
+                                </div>
+                                ${isDominant ? '<span class="dominant-badge">Dominant</span>' : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                return `
+                    <div class="frequency-bands-container">
+                        ${bandsHTML}
+                    </div>
+                    <div class="frequency-summary">
+                        <h4><i class="fas fa-chart-line"></i> Summary</h4>
+                        <p>${getFrequencySummary(result.frequencyBands)}</p>
+                    </div>
+                `;
+            }
+            
+            function getFindingsHTML(result) {
+                let anomaliesHTML = '';
+                if (result.anomalies && result.anomalies.length > 0) {
+                    anomaliesHTML = `
+                        <div class="findings-section">
+                            <h4><i class="fas fa-exclamation-circle"></i> Detected Anomalies</h4>
+                            <ul class="anomalies-list">
+                                ${result.anomalies.map(anomaly => `<li>${escapeHtml(anomaly)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                let recommendationsHTML = '';
+                if (result.recommendations && result.recommendations.length > 0) {
+                    recommendationsHTML = `
+                        <div class="findings-section">
+                            <h4><i class="fas fa-clipboard-list"></i> Recommendations</h4>
+                            <ul class="recommendations-list">
+                                ${result.recommendations.map(rec => `<li>${escapeHtml(rec)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="findings-text">
+                        <p>${escapeHtml(result.notes)}</p>
+                    </div>
+                    ${anomaliesHTML}
+                    ${recommendationsHTML}
+                `;
+            }
+            
+            // General helper functions
+            function getFileIcon(filename) {
+                if (filename.endsWith('.csv')) return 'fas fa-file-csv';
+                if (filename.endsWith('.edf')) return 'fas fa-file-medical';
+                if (filename.endsWith('.bdf')) return 'fas fa-file-alt';
+                return 'fas fa-file';
+            }
+            
+            function getFileIconClass(filename) {
+                const ext = filename.split('.').pop().toLowerCase();
+                return `file-type-${ext}`;
+            }
+            
+            function getResultIcon(resultType) {
+                switch(resultType) {
+                    case 'normal': return 'fas fa-check-circle';
+                    case 'abnormal': return 'fas fa-times-circle';
+                    default: return 'fas fa-question-circle';
+                }
+            }
+            
+            function formatDate(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (error) {
+                    return 'Invalid Date';
+                }
+            }
+            
+            function formatDateShort(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric'
+                    });
+                } catch (error) {
+                    return 'Invalid Date';
+                }
+            }
+            
+            function formatDateForFilename(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toISOString().split('T')[0];
+                } catch (error) {
+                    return 'unknown-date';
+                }
+            }
+            
+            function formatFileName(filename) {
+                return filename.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9]/g, "-").toLowerCase();
+            }
+            
+            function getTimeAgo(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    const now = new Date();
+                    const diffMs = now - date;
+                    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays === 0) return 'Today';
+                    if (diffDays === 1) return 'Yesterday';
+                    if (diffDays < 7) return `${diffDays} days ago`;
+                    if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+                    return `${Math.floor(diffDays / 30)} months ago`;
+                } catch (error) {
+                    return 'Unknown time';
+                }
+            }
+            
+            function getConfidenceLevel(score) {
+                if (score >= 90) return 'Very High Confidence';
+                if (score >= 80) return 'High Confidence';
+                if (score >= 70) return 'Moderate Confidence';
+                return 'Low Confidence';
+            }
+            
+            function getFrequencySummary(bands) {
+                if (!bands) return 'Frequency analysis data not available.';
+                
+                const dominantBands = [];
+                for (const [band, data] of Object.entries(bands)) {
+                    if (data && data.dominant) {
+                        dominantBands.push(band.charAt(0).toUpperCase() + band.slice(1));
+                    }
+                }
+                
+                if (dominantBands.length > 0) {
+                    return `Dominant frequency bands: ${dominantBands.join(', ')}`;
+                }
+                
+                return 'Balanced frequency distribution across bands.';
+            }
+            
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+            
+            function escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+            
+            function truncateText(text, maxLength) {
+                if (text.length <= maxLength) return text;
+                return text.substring(0, maxLength) + '...';
+            }
+            
+            // Initialize the page
+            initPage();
+            
+            // Show welcome message if we have results
+            setTimeout(() => {
+                if (allResults.length > 0) {
+                    showMessage(`Loaded ${allResults.length} analysis results`, 'info');
+                }
+            }, 1000);
+            
+            // Listen for storage events (when new predictions are added from other tabs)
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'analysisHistory' || e.key === 'lastEEGResult') {
+                    console.log('New prediction detected, refreshing data...');
+                    loadAnalysisData();
+                    showMessage('New analysis result detected!', 'info');
+                }
+            });
+        });
+        
+        // Global functions for modal buttons
+        function downloadResult(analysisDate) {
+            const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+            const result = history.find(r => r.analysisDate === analysisDate);
+            if (!result) {
+                alert('Analysis result not found');
+                return;
+            }
+            
+            const jsonString = JSON.stringify(result, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `eeg-analysis-${result.fileName.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9]/g, "-")}-${new Date(result.analysisDate).toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showMessage(`Downloaded analysis report for ${result.fileName}`, 'success');
+        }
+        
+        function addToFavorites(analysisDate) {
+            const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+            const result = history.find(r => r.analysisDate === analysisDate);
+            if (!result) return;
+            
+            // Add favorite flag
+            result.isFavorite = !result.isFavorite;
+            localStorage.setItem('analysisHistory', JSON.stringify(history));
+            
+            const message = result.isFavorite ? 'Added to favorites' : 'Removed from favorites';
+            showMessage(message, 'success');
+            
+            // Reload to update UI
+            location.reload();
+        }
+        
+        function shareResult(analysisDate) {
+            const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+            const result = history.find(r => r.analysisDate === analysisDate);
+            if (!result) return;
+            
+            const shareData = {
+                title: `EEG Analysis: ${result.fileName}`,
+                text: `EEG Analysis Result: ${result.result} with ${result.confidence}% confidence\n\nFindings: ${result.notes}\n\nDate: ${new Date(result.analysisDate).toLocaleDateString()}`,
+                url: window.location.href
+            };
+            
+            if (navigator.share && navigator.canShare(shareData)) {
+                navigator.share(shareData)
+                    .then(() => showMessage('Results shared successfully', 'success'))
+                    .catch(error => {
+                        console.log('Sharing cancelled or failed:', error);
+                        copyToClipboard(shareData.text);
+                    });
+            } else {
+                copyToClipboard(shareData.text);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => showMessage('Results copied to clipboard', 'success'))
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                    showMessage('Failed to copy to clipboard', 'error');
+                });
+        }
+        
+        function closeModal() {
+            document.getElementById('resultDetailModal').style.display = 'none';
+        }
+        
+        // Message display function
+        function showMessage(message, type = 'info') {
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button class="message-close"><i class="fas fa-times"></i></button>
+            `;
+            
+            Object.assign(messageDiv.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '10000',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                maxWidth: '400px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                backgroundColor: type === 'success' ? 'rgba(16, 185, 129, 0.9)' : 
+                               type === 'error' ? 'rgba(239, 68, 68, 0.9)' : 'rgba(59, 130, 246, 0.9)'
+            });
+            
+            document.body.appendChild(messageDiv);
+            
+            const closeBtn = messageDiv.querySelector('.message-close');
+            closeBtn.addEventListener('click', () => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100px)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.remove();
+                    }
+                }, 300);
+            });
+            
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateX(100px)';
+                    messageDiv.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

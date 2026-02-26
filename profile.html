@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | NeuroScan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body class="profile-page">
+    <!-- Animated Background -->
+    <div class="profile-background">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon pulse">🧠</div>
+                <div>
+                    <div class="logo-text">NeuroScan</div>
+                    <div class="logo-subtitle">Brain Activity Analysis System</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+                <a href="entereegvalues.html" class="nav-link">Enter EEG Values</a>
+                <a href="history.html" class="nav-link">History</a>
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">User</div>
+                        <div class="user-role">Role</div>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+                        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </nav>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="profile-wrapper">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profileName">Doctor Name</h1>
+                        <p id="profileRole">Medical Professional</p>
+                        <p id="profileInstitute">Medical Institution</p>
+                    </div>
+                    <button class="btn btn-primary" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Personal Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        </div>
+                        <div class="section-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label class="info-label">Full Name</label>
+                                    <div class="info-value" id="displayName">Doctor Name</div>
+                                    <input type="text" class="info-input" id="editName" style="display: none;">
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Email Address</label>
+                                    <div class="info-value" id="displayEmail">doctor@example.com</div>
+                                    <input type="email" class="info-input" id="editEmail" style="display: none;">
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Medical Role</label>
+                                    <div class="info-value" id="displayRole">Neurologist</div>
+                                    <select class="info-input" id="editRole" style="display: none;">
+                                        <option value="Neurologist">Neurologist</option>
+                                        <option value="Neurosurgeon">Neurosurgeon</option>
+                                        <option value="Neuropsychologist">Neuropsychologist</option>
+                                        <option value="Research Scientist">Research Scientist</option>
+                                        <option value="Clinical Researcher">Clinical Researcher</option>
+                                        <option value="Medical Student">Medical Student</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Institution</label>
+                                    <div class="info-value" id="displayInstitute">Medical Center</div>
+                                    <input type="text" class="info-input" id="editInstitute" style="display: none;">
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Specialization</label>
+                                    <div class="info-value" id="displaySpecialization">Neurology</div>
+                                    <input type="text" class="info-input" id="editSpecialization" style="display: none;">
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">License Number</label>
+                                    <div class="info-value" id="displayLicense">MD123456</div>
+                                    <input type="text" class="info-input" id="editLicense" style="display: none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-stethoscope"></i> Professional Information</h2>
+                        </div>
+                        <div class="section-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label class="info-label">Years of Experience</label>
+                                    <div class="info-value" id="displayExperience">5 years</div>
+                                    <input type="number" class="info-input" id="editExperience" style="display: none;" min="0" max="50">
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Primary Focus</label>
+                                    <div class="info-value" id="displayFocus">Clinical Neurology</div>
+                                    <select class="info-input" id="editFocus" style="display: none;">
+                                        <option value="Clinical Neurology">Clinical Neurology</option>
+                                        <option value="Neurosurgery">Neurosurgery</option>
+                                        <option value="Research">Research</option>
+                                        <option value="Education">Education</option>
+                                        <option value="EEG Analysis">EEG Analysis</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Certifications</label>
+                                    <div class="info-value" id="displayCertifications">Board Certified</div>
+                                    <textarea class="info-input" id="editCertifications" style="display: none;" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cog"></i> Account Settings</h2>
+                        </div>
+                        <div class="section-content">
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Email Notifications</h3>
+                                        <p>Receive updates about your analysis results</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Data Privacy</h3>
+                                        <p>Keep your medical data private and secure</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="dataPrivacy" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Auto-save Analysis</h3>
+                                        <p>Automatically save analysis results</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="autoSave" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="profile-actions" id="editActions" style="display: none;">
+                        <button class="btn btn-success" id="saveProfileBtn">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button class="btn btn-secondary" id="cancelEditBtn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">🧠</div>
+                        <div>
+                            <div class="logo-text">NeuroScan</div>
+                            <div class="logo-subtitle">Brain Activity Analysis System</div>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Advanced EEG analysis platform for researchers and clinicians worldwide.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="entereegvalues.html">Enter EEG Values</a></li>
+                        <li><a href="history.html">Result History</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="profile.html" class="active">Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; <span class="current-year">2023</span> NeuroScan. For academic demonstration only.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Profile page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data from localStorage
+            loadProfileData();
+
+            // Edit profile functionality
+            const editBtn = document.getElementById('editProfileBtn');
+            const saveBtn = document.getElementById('saveProfileBtn');
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            const editActions = document.getElementById('editActions');
+
+            editBtn.addEventListener('click', function() {
+                toggleEditMode(true);
+            });
+
+            saveBtn.addEventListener('click', function() {
+                saveProfileData();
+                toggleEditMode(false);
+                showMessage('Profile updated successfully!', 'success');
+            });
+
+            cancelBtn.addEventListener('click', function() {
+                loadProfileData(); // Reload original data
+                toggleEditMode(false);
+            });
+
+            // Logout functionality
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('.nav');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                });
+            }
+
+            // Add floating animation to shapes
+            const shapes = document.querySelectorAll('.floating-shape');
+            shapes.forEach((shape, index) => {
+                shape.style.animationDelay = `${index * 2}s`;
+            });
+
+            // Add wave animations
+            const waves = document.querySelectorAll('.wave');
+            waves.forEach((wave, index) => {
+                wave.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+
+        // Load profile data from localStorage
+        function loadProfileData() {
+            const userName = localStorage.getItem('userName') || 'Doctor';
+            const userEmail = localStorage.getItem('userEmail') || 'doctor@example.com';
+            const userRole = localStorage.getItem('userRole') || 'Neurologist';
+            const userInstitute = localStorage.getItem('userInstitute') || 'Medical Center';
+            const userSpecialization = localStorage.getItem('userSpecialization') || 'Neurology';
+            const userLicense = localStorage.getItem('userLicense') || 'MD123456';
+            const userExperience = localStorage.getItem('userExperience') || '5';
+            const userFocus = localStorage.getItem('userFocus') || 'Clinical Neurology';
+            const userCertifications = localStorage.getItem('userCertifications') || 'Board Certified Neurologist';
+
+            // Update display elements
+            document.getElementById('profileName').textContent = userName;
+            document.getElementById('profileRole').textContent = userRole;
+            document.getElementById('profileInstitute').textContent = userInstitute;
+
+            document.getElementById('displayName').textContent = userName;
+            document.getElementById('displayEmail').textContent = userEmail;
+            document.getElementById('displayRole').textContent = userRole;
+            document.getElementById('displayInstitute').textContent = userInstitute;
+            document.getElementById('displaySpecialization').textContent = userSpecialization;
+            document.getElementById('displayLicense').textContent = userLicense;
+            document.getElementById('displayExperience').textContent = userExperience + ' years';
+            document.getElementById('displayFocus').textContent = userFocus;
+            document.getElementById('displayCertifications').textContent = userCertifications;
+
+            // Update form inputs
+            document.getElementById('editName').value = userName;
+            document.getElementById('editEmail').value = userEmail;
+            document.getElementById('editRole').value = userRole;
+            document.getElementById('editInstitute').value = userInstitute;
+            document.getElementById('editSpecialization').value = userSpecialization;
+            document.getElementById('editLicense').value = userLicense;
+            document.getElementById('editExperience').value = userExperience;
+            document.getElementById('editFocus').value = userFocus;
+            document.getElementById('editCertifications').value = userCertifications;
+
+            // Update header user info
+            const userNameElements = document.querySelectorAll('.user-name');
+            const userRoleElements = document.querySelectorAll('.user-role');
+
+            userNameElements.forEach(element => {
+                element.textContent = userName;
+            });
+
+            userRoleElements.forEach(element => {
+                element.textContent = userRole;
+            });
+        }
+
+        // Save profile data to localStorage
+        function saveProfileData() {
+            const userName = document.getElementById('editName').value;
+            const userEmail = document.getElementById('editEmail').value;
+            const userRole = document.getElementById('editRole').value;
+            const userInstitute = document.getElementById('editInstitute').value;
+            const userSpecialization = document.getElementById('editSpecialization').value;
+            const userLicense = document.getElementById('editLicense').value;
+            const userExperience = document.getElementById('editExperience').value;
+            const userFocus = document.getElementById('editFocus').value;
+            const userCertifications = document.getElementById('editCertifications').value;
+
+            // Save to localStorage
+            localStorage.setItem('userName', userName);
+            localStorage.setItem('userEmail', userEmail);
+            localStorage.setItem('userRole', userRole);
+            localStorage.setItem('userInstitute', userInstitute);
+            localStorage.setItem('userSpecialization', userSpecialization);
+            localStorage.setItem('userLicense', userLicense);
+            localStorage.setItem('userExperience', userExperience);
+            localStorage.setItem('userFocus', userFocus);
+            localStorage.setItem('userCertifications', userCertifications);
+
+            // Reload display data
+            loadProfileData();
+        }
+
+        // Toggle edit mode
+        function toggleEditMode(editMode) {
+            const displayElements = document.querySelectorAll('.info-value');
+            const editElements = document.querySelectorAll('.info-input');
+            const editActions = document.getElementById('editActions');
+            const editBtn = document.getElementById('editProfileBtn');
+
+            if (editMode) {
+                displayElements.forEach(el => el.style.display = 'none');
+                editElements.forEach(el => el.style.display = 'block');
+                editActions.style.display = 'flex';
+                editBtn.style.display = 'none';
+            } else {
+                displayElements.forEach(el => el.style.display = 'block');
+                editElements.forEach(el => el.style.display = 'none');
+                editActions.style.display = 'none';
+                editBtn.style.display = 'inline-flex';
+            }
+        }
+
+        // Show message function
+        function showMessage(message, type = 'info') {
+            // Remove any existing message
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button class="message-close"><i class="fas fa-times"></i></button>
+            `;
+
+            // Style the message based on type
+            const styles = {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '10000',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                maxWidth: '400px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.1)'
+            };
+
+            // Set background color based on type
+            if (type === 'success') {
+                styles.backgroundColor = 'rgba(16, 185, 129, 0.9)';
+            } else if (type === 'error') {
+                styles.backgroundColor = 'rgba(239, 68, 68, 0.9)';
+            } else {
+                styles.backgroundColor = 'rgba(59, 130, 246, 0.9)';
+            }
+
+            // Apply styles
+            Object.assign(messageDiv.style, styles);
+
+            // Add to page
+            document.body.appendChild(messageDiv);
+
+            // Add close button functionality
+            const closeBtn = messageDiv.querySelector('.message-close');
+            closeBtn.addEventListener('click', () => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100px)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.remove();
+                    }
+                }, 300);
+            });
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateX(100px)';
+                    messageDiv.style.transition = 'all 0.5s ease';
+
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

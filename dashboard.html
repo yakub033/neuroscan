@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NeuroScan</title>
+    <style>
+        /* Add the new styles for the analysis summary banner */
+        .analysis-summary-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .summary-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+            line-height: 1;
+        }
+
+        .summary-item.highlight .summary-value {
+            color: #10b981;
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .summary-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Style for the message popup */
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .message.success {
+            background-color: rgba(16, 185, 129, 0.9);
+        }
+        
+        .message.error {
+            background-color: rgba(239, 68, 68, 0.9);
+        }
+        
+        .message.info {
+            background-color: rgba(59, 130, 246, 0.9);
+        }
+        
+        .message-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        /* History Summary Styles */
+        .history-summary-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .history-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .history-summary-header h2 {
+            margin: 0;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .history-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .history-stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .history-stat-card.normal {
+            border-left-color: #10b981;
+        }
+        
+        .history-stat-card.warning {
+            border-left-color: #f59e0b;
+        }
+        
+        .history-stat-card.abnormal {
+            border-left-color: #ef4444;
+        }
+        
+        .history-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1;
+        }
+        
+        .history-stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        
+        .history-stat-trend {
+            font-size: 0.75rem;
+            color: #10b981;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .history-stat-trend.down {
+            color: #ef4444;
+        }
+        
+        .history-timeline {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: 1.5rem;
+        }
+        
+        .history-timeline h3 {
+            margin: 0 0 1rem 0;
+            color: #1f2937;
+            font-size: 1rem;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        
+        .timeline-item:hover {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: #1f2937;
+            min-width: 100px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .timeline-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .timeline-status.normal {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .timeline-status.abnormal {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        
+        .timeline-status.warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-stat {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .dashboard-stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .dashboard-stat-icon.total {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        
+        .dashboard-stat-icon.normal {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .dashboard-stat-icon.warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .dashboard-stat-icon.abnormal {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        
+        .dashboard-stat-icon.confidence {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+        
+        .dashboard-stat-content {
+            flex: 1;
+        }
+        
+        .dashboard-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1;
+        }
+        
+        .dashboard-stat-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        
+        /* Frequency Bands Display */
+        .frequency-bands-summary {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .frequency-bands-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .frequency-band-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 4px solid;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .band-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .band-name {
+            font-weight: 600;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .band-power {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .band-range {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: normal;
+        }
+        
+        .band-visual {
+            margin-top: 0.5rem;
+        }
+        
+        .band-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .band-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .delta-band { border-left-color: #3b82f6; }
+        .theta-band { border-left-color: #8b5cf6; }
+        .alpha-band { border-left-color: #10b981; }
+        .beta-band { border-left-color: #f59e0b; }
+        .gamma-band { border-left-color: #ef4444; }
+        
+        .delta-fill { background-color: #3b82f6; }
+        .theta-fill { background-color: #8b5cf6; }
+        .alpha-fill { background-color: #10b981; }
+        .beta-fill { background-color: #f59e0b; }
+        .gamma-fill { background-color: #ef4444; }
+        
+        .dominant-indicator {
+            font-size: 0.7rem;
+            padding: 0.1rem 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-radius: 10px;
+            margin-top: 0.25rem;
+            display: inline-block;
+        }
+        
+        /* Prediction Probabilities Styles */
+        .prediction-probabilities {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .prediction-probabilities h4 {
+            margin: 0 0 1rem 0;
+            color: #1f2937;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .probability-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .probability-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .probability-value {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .probability-bar {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .probability-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .normal-fill {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+        
+        .abnormal-fill {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body class="dashboard-page">
+    <!-- Animated Background -->
+    <div class="dashboard-background">
+        <div class="dashboard-particles">
+            <div class="dash-particle particle-1"></div>
+            <div class="dash-particle particle-2"></div>
+            <div class="dash-particle particle-3"></div>
+            <div class="dash-particle particle-4"></div>
+            <div class="dash-particle particle-5"></div>
+        </div>
+        <div class="dashboard-grid"></div>
+        <div class="dashboard-wave wave-1"></div>
+        <div class="dashboard-wave wave-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header dashboard-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon pulse">🧠</div>
+                <div>
+                    <div class="logo-text">NeuroScan</div>
+                    <div class="logo-subtitle">Brain Activity Analysis System</div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="dashboard.html" class="nav-link active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="entereegvalues.html" class="nav-link">
+                    <i class="fas fa-upload"></i> Upload
+                </a>
+                <a href="history.html" class="nav-link">
+                    <i class="fas fa-history"></i> History
+                </a>
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">User</div>
+                        <div class="user-role">Role</div>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user-circle"></i> Profile
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content dashboard-main">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header-section">
+                <div class="welcome-message">
+                    <h1>Welcome back, <span class="highlight">User</span>!</h1>
+                    <p class="dashboard-subtitle">Here's your brain activity analysis overview</p>
+                    <div class="current-time">
+                        <i class="fas fa-clock"></i>
+                        <span id="currentDateTime">Loading...</span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="badge-content">
+                        <div class="badge-title">Active Analysis</div>
+                        <div class="badge-value">0 in progress</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats" id="dashboardStats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+            
+            <!-- Analysis Summary Banner -->
+            <div class="analysis-summary-banner" id="analysisSummary">
+                <!-- Banner will be populated by JavaScript -->
+            </div>
+            
+            <!-- History Summary Section -->
+            <div class="history-summary-card">
+                <div class="history-summary-header">
+                    <h2><i class="fas fa-history"></i> Analysis History Overview</h2>
+                    <a href="history.html" class="view-all-link">View Full History <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="history-stats-grid" id="historyStats">
+                    <!-- History stats will be populated by JavaScript -->
+                </div>
+                
+                <div class="history-timeline">
+                    <h3>Recent Analysis Timeline</h3>
+                    <div class="timeline-list" id="historyTimeline">
+                        <!-- Timeline will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions & Recent Activity -->
+            <div class="dashboard-content">
+                <!-- Left Column: Quick Actions & Brain Map -->
+                <div class="dashboard-left">
+                    <!-- Quick Actions -->
+                    <div class="quick-actions-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                            <button class="card-action">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions-grid">
+                            <a href="entereegvalues.html" class="quick-action action-upload">
+                                <div class="action-icon">
+                                    <i class="fas fa-keyboard"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Enter EEG Values</h3>
+                                    <p>Input brain activity data manually</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="history.html" class="quick-action action-history">
+                                <div class="action-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>View History</h3>
+                                    <p>Browse previous analyses</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Latest Result Summary -->
+                    <div class="frequency-bands-summary" id="frequencyBands">
+                        <div class="card-header">
+                            <h2><i class="fas fa-chart-bar"></i> Latest Analysis Details</h2>
+                        </div>
+                        <div id="latestAnalysisDetails">
+                            <!-- Latest analysis details will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Recent Activity & Notifications -->
+                <div class="dashboard-right">
+                    <!-- Recent Activity -->
+                    <div class="recent-activity-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-history"></i> Recent Analysis</h2>
+                            <a href="history.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        
+                        <div class="activity-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="normal">Normal</button>
+                            <button class="filter-btn" data-filter="abnormal">Abnormal</button>
+                        </div>
+                        
+                        <div class="activity-list" id="recentActivities">
+                            <!-- Recent activities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications & Alerts -->
+                    <div class="notifications-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-bell"></i> Notifications</h2>
+                            <span class="notification-badge" id="notificationCount">0</span>
+                        </div>
+                        
+                        <div class="notifications-list" id="notificationsList">
+                            <!-- Notifications will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="notifications-footer">
+                            <a href="#" class="mark-read-btn">Mark all as read</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer dashboard-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">🧠</div>
+                        <div>
+                            <div class="logo-text">NeuroScan</div>
+                            <div class="logo-subtitle">Brain Activity Analysis System</div>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Advanced EEG analysis platform for neuroscience research.
+                    </p>
+                    <div class="footer-stats" id="footerStats">
+                        <!-- Footer stats will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; <span class="current-year">2023</span> NeuroScan. Academic Project Demo.
+                </div>
+                <div class="footer-links-horizontal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">Status</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dashboard specific animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data from localStorage
+            const userName = localStorage.getItem('userName') || 'User';
+            const userEmail = localStorage.getItem('userEmail') || '';
+            
+            // Update user name in header
+            const userNameElements = document.querySelectorAll('.user-name');
+            userNameElements.forEach(element => {
+                element.textContent = userName;
+            });
+            
+            // Update welcome message
+            const welcomeHighlight = document.querySelector('.welcome-message .highlight');
+            if (welcomeHighlight) {
+                welcomeHighlight.textContent = userName;
+            }
+            
+            // Update current date and time
+            function updateDateTime() {
+                const now = new Date();
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                document.getElementById('currentDateTime').textContent = 
+                    now.toLocaleDateString('en-US', options);
+            }
+            
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            // Load analysis history data
+            let allResults = [];
+            let latestResult = null;
+            
+            function loadHistoryData() {
+                // First try to load from API (backend database)
+                fetch('/api/results')
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Loaded data from API:', data);
+                        
+                        if (data && data.length > 0) {
+                            // Transform API data to match frontend format
+                            allResults = data.map(item => ({
+                                id: item.id,
+                                fileName: item.file_name,
+                                result: item.result,
+                                resultType: item.result_type,
+                                confidence: item.confidence,
+                                analysisDate: item.created_at,
+                                normalProb: item.normal_prob,
+                                abnormalProb: item.abnormal_prob,
+                                frequencyBands: {
+                                    delta: { power: item.delta_band },
+                                    theta: { power: item.theta_band },
+                                    alpha: { power: item.alpha_band },
+                                    beta: { power: item.beta_band },
+                                    gamma: { power: item.gamma_band }
+                                }
+                            }));
+                            
+                            latestResult = allResults[0]; // Most recent
+                        } else {
+                            // Fall back to localStorage
+                            loadFromLocalStorage();
+                        }
+                        
+                        updateDashboardStats();
+                        updateAnalysisSummary();
+                        updateHistoryStats();
+                        updateTimeline();
+                        updateRecentActivities();
+                        updateLatestAnalysisDetails();
+                        updateFooterStats();
+                        updateNotifications();
+                    })
+                    .catch(error => {
+                        console.log('API not available, falling back to localStorage:', error);
+                        loadFromLocalStorage();
+                    });
+            }
+            
+            function loadFromLocalStorage() {
+                try {
+                    // Load from localStorage (this is how entereegvalues.html saves it)
+                    const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+                    const currentResult = JSON.parse(localStorage.getItem('lastEEGResult'));
+                    
+                    console.log('Loaded history data from localStorage:', history);
+                    
+                    // Validate and clean data
+                    allResults = history.filter(result => 
+                        result && 
+                        result.fileName && 
+                        result.analysisDate && 
+                        result.resultType
+                    );
+                    
+                    // Set latest result
+                    if (currentResult && validateAnalysisResult(currentResult)) {
+                        latestResult = currentResult;
+                    } else if (allResults.length > 0) {
+                        // Use most recent from history
+                        latestResult = allResults[allResults.length - 1];
+                    } else {
+                        latestResult = null;
+                    }
+                    
+                    updateDashboardStats();
+                    updateAnalysisSummary();
+                    updateHistoryStats();
+                    updateTimeline();
+                    updateRecentActivities();
+                    updateLatestAnalysisDetails();
+                    updateFooterStats();
+                    updateNotifications();
+                    
+                } catch (error) {
+                    console.error('Error loading analysis data:', error);
+                    showMessage('Error loading analysis data. Please try again.', 'error');
+                }
+            }
+            
+            function validateAnalysisResult(result) {
+                if (!result || typeof result !== 'object') return false;
+                
+                const requiredFields = ['fileName', 'resultType', 'result', 'confidence'];
+                for (const field of requiredFields) {
+                    if (!result[field]) return false;
+                }
+                
+                if (!['normal', 'abnormal'].includes(result.resultType)) return false;
+                if (typeof result.confidence !== 'number' || isNaN(result.confidence)) return false;
+                
+                return true;
+            }
+            
+            function updateDashboardStats() {
+                const statsContainer = document.getElementById('dashboardStats');
+                const total = allResults.length;
+                const normal = allResults.filter(r => r.resultType === 'normal').length;
+                const abnormal = total - normal;
+                const validResults = allResults.filter(r => typeof r.confidence === 'number' && !isNaN(r.confidence));
+                const avgConfidence = validResults.length > 0 ?
+                    Math.round(validResults.reduce((sum, r) => sum + r.confidence, 0) / validResults.length) : 0;
+
+                statsContainer.innerHTML = `
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-icon total">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <div class="dashboard-stat-content">
+                            <div class="dashboard-stat-value" id="dashTotal">${total}</div>
+                            <div class="dashboard-stat-label">Total Analyses</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-icon normal">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="dashboard-stat-content">
+                            <div class="dashboard-stat-value" id="dashNormal">${normal}</div>
+                            <div class="dashboard-stat-label">Normal Results</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-icon abnormal">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="dashboard-stat-content">
+                            <div class="dashboard-stat-value" id="dashAbnormal">${abnormal}</div>
+                            <div class="dashboard-stat-label">Abnormal Results</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-icon confidence">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="dashboard-stat-content">
+                            <div class="dashboard-stat-value" id="dashConfidence">${avgConfidence}%</div>
+                            <div class="dashboard-stat-label">Avg. Confidence</div>
+                        </div>
+                    </div>
+                `;
+
+                animateCounter('dashTotal', total);
+                animateCounter('dashNormal', normal);
+                animateCounter('dashAbnormal', abnormal);
+                animateCounter('dashConfidence', avgConfidence);
+            }
+            
+            function updateAnalysisSummary() {
+                const summaryContainer = document.getElementById('analysisSummary');
+                const total = allResults.length;
+                const normal = allResults.filter(r => r.resultType === 'normal').length;
+                const abnormal = total - normal;
+
+                const validResults = allResults.filter(r => typeof r.confidence === 'number' && !isNaN(r.confidence));
+                const avgConfidence = validResults.length > 0 ?
+                    Math.round(validResults.reduce((sum, r) => sum + r.confidence, 0) / validResults.length) : 0;
+
+                summaryContainer.innerHTML = `
+                    <div class="summary-item">
+                        <div class="summary-value">${total}</div>
+                        <div class="summary-label">Total Analyses</div>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <div class="summary-value">${normal}</div>
+                        <div class="summary-label">Normal</div>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <div class="summary-value">${abnormal}</div>
+                        <div class="summary-label">Abnormal</div>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item highlight">
+                        <div class="summary-value">${avgConfidence}%</div>
+                        <div class="summary-label">Avg. Confidence</div>
+                    </div>
+                `;
+            }
+            
+            function updateHistoryStats() {
+                const historyStatsContainer = document.getElementById('historyStats');
+                const total = allResults.length;
+                const normal = allResults.filter(r => r.resultType === 'normal').length;
+                const abnormal = total - normal;
+
+                const normalPercent = total > 0 ? Math.round((normal / total) * 100) : 0;
+                const abnormalPercent = total > 0 ? Math.round((abnormal / total) * 100) : 0;
+
+                historyStatsContainer.innerHTML = `
+                    <div class="history-stat-card">
+                        <div class="history-stat-value">${total}</div>
+                        <div class="history-stat-label">Total Historical Analyses</div>
+                        <div class="history-stat-trend">
+                            <i class="fas fa-arrow-up"></i> ${total > 0 ? 'Active' : 'No data'}
+                        </div>
+                    </div>
+                    
+                    <div class="history-stat-card normal">
+                        <div class="history-stat-value">${normal}</div>
+                        <div class="history-stat-label">Normal Results</div>
+                        <div class="history-stat-trend">
+                            <i class="fas fa-check-circle"></i> ${normalPercent}% of total
+                        </div>
+                    </div>
+                    
+                    <div class="history-stat-card abnormal">
+                        <div class="history-stat-value">${abnormal}</div>
+                        <div class="history-stat-label">Abnormal Cases</div>
+                        <div class="history-stat-trend ${abnormal > 0 ? 'down' : ''}">
+                            <i class="fas ${abnormal > 0 ? 'fa-arrow-down' : 'fa-check'}"></i> 
+                            ${abnormal > 0 ? 'Requires attention' : 'No abnormalities'}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function updateTimeline() {
+                const timelineContainer = document.getElementById('historyTimeline');
+                
+                if (allResults.length === 0) {
+                    timelineContainer.innerHTML = `
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div>No analysis history yet</div>
+                                <div class="timeline-description">Upload your first EEG file to see results here</div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Get last 5 results for timeline
+                const recentResults = [...allResults]
+                    .sort((a, b) => new Date(b.analysisDate) - new Date(a.analysisDate))
+                    .slice(0, 5);
+                
+                timelineContainer.innerHTML = recentResults.map(result => {
+                    return `
+                        <div class="timeline-item">
+                            <div class="timeline-date">${formatDateShort(result.analysisDate)}</div>
+                            <div class="timeline-content">
+                                <div>${escapeHtml(truncateText(result.fileName, 40))}</div>
+                                <div class="timeline-description">${escapeHtml(truncateText(result.result, 50))}</div>
+                            </div>
+                            <span class="timeline-status ${result.resultType}">
+                                ${result.confidence}%
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            function updateRecentActivities() {
+                const activitiesContainer = document.getElementById('recentActivities');
+                
+                if (allResults.length === 0) {
+                    activitiesContainer.innerHTML = `
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-medical-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-header">
+                                    <h3>No analysis history</h3>
+                                    <span class="activity-time">-</span>
+                                </div>
+                                <p class="activity-description">Enter EEG values to start analysis</p>
+                                <div class="activity-footer">
+                                    <span class="activity-confidence">-</span>
+                                    <span class="activity-status">-</span>
+                                </div>
+                            </div>
+                            <button class="activity-action" onclick="location.href='entereegvalues.html'">
+                                <i class="fas fa-upload"></i>
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Get last 3 results
+                const recentResults = [...allResults]
+                    .sort((a, b) => new Date(b.analysisDate) - new Date(a.analysisDate))
+                    .slice(0, 3);
+                
+                activitiesContainer.innerHTML = recentResults.map(result => {
+                    const resultIcon = getResultIcon(result.resultType);
+                    const resultColor = getResultColor(result.resultType);
+                    
+                    return `
+                        <div class="activity-item status-${result.resultType}">
+                            <div class="activity-icon">
+                                <i class="${resultIcon}"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-header">
+                                    <h3>${escapeHtml(truncateText(result.fileName, 25))}</h3>
+                                    <span class="activity-time">${getTimeAgo(result.analysisDate)}</span>
+                                </div>
+                                <p class="activity-description">${escapeHtml(truncateText(result.result, 40))}</p>
+                                <div class="activity-footer">
+                                    <span class="activity-confidence">${result.confidence}% confidence</span>
+                                    <span class="activity-status">${result.resultType.charAt(0).toUpperCase() + result.resultType.slice(1)}</span>
+                                </div>
+                            </div>
+                            <button class="activity-action" onclick="viewAnalysisDetails('${result.analysisDate}')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            function updateLatestAnalysisDetails() {
+                const detailsContainer = document.getElementById('latestAnalysisDetails');
+                
+                if (!latestResult) {
+                    detailsContainer.innerHTML = `
+                        <div class="no-latest-result">
+                            <i class="fas fa-file-medical-alt"></i>
+                            <p>No latest analysis available</p>
+                            <a href="entereegvalues.html" class="btn btn-primary">
+                                <i class="fas fa-keyboard"></i> Enter EEG Values
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Show latest result details
+                detailsContainer.innerHTML = `
+                    <div class="latest-result-card">
+                        <div class="result-header">
+                            <h3>${escapeHtml(truncateText(latestResult.fileName, 30))}</h3>
+                            <span class="result-badge ${latestResult.resultType}">
+                                ${escapeHtml(latestResult.result)}
+                            </span>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Date:</span>
+                                <span class="detail-value">${formatDate(latestResult.analysisDate)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence:</span>
+                                <span class="detail-value">${latestResult.confidence}%</span>
+                            </div>
+                            ${latestResult.duration ? `
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">${latestResult.duration}</span>
+                            </div>
+                            ` : ''}
+                            ${latestResult.channels ? `
+                            <div class="detail-item">
+                                <span class="detail-label">Channels:</span>
+                                <span class="detail-value">${latestResult.channels}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="result-summary">
+                            <p>${escapeHtml(truncateText(latestResult.notes || 'No detailed notes available.', 100))}</p>
+                        </div>
+                        
+                        ${latestResult.modelProbabilities ? `
+                        <div class="prediction-probabilities">
+                            <h4><i class="fas fa-chart-pie"></i> Prediction Probabilities</h4>
+                            <div class="probability-bars">
+                                <div class="probability-item">
+                                    <div class="probability-label">
+                                        <span>Normal</span>
+                                        <span class="probability-value">${latestResult.modelProbabilities.normal || latestResult.confidence}%</span>
+                                    </div>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill normal-fill" style="width: ${latestResult.modelProbabilities.normal || latestResult.confidence}%"></div>
+                                    </div>
+                                </div>
+                                <div class="probability-item">
+                                    <div class="probability-label">
+                                        <span>Abnormal</span>
+                                        <span class="probability-value">${latestResult.modelProbabilities.abnormal || (100 - latestResult.confidence)}%</span>
+                                    </div>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill abnormal-fill" style="width: ${latestResult.modelProbabilities.abnormal || (100 - latestResult.confidence)}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        ${latestResult.frequencyBands ? `
+                        <div class="frequency-bands-summary">
+                            <h4>Frequency Bands:</h4>
+                            <div class="frequency-bands-container">
+                                ${Object.entries(latestResult.frequencyBands).map(([band, data]) => {
+                                    const power = data.power ? data.power.toFixed(1) : '0.0';
+                                    const width = Math.min(power * 2, 100); // Scale for visualization
+                                    return `
+                                        <div class="frequency-band-summary ${band}-band">
+                                            <div class="band-header">
+                                                <div class="band-name">
+                                                    ${band.charAt(0).toUpperCase() + band.slice(1)}
+                                                    <span class="band-range">${getBandRange(band)}</span>
+                                                </div>
+                                                <div class="band-power">${power} μV²</div>
+                                            </div>
+                                            <div class="band-visual">
+                                                <div class="band-bar">
+                                                    <div class="band-fill ${band}-fill" style="width: ${width}%"></div>
+                                                </div>
+                                                ${data.dominant ? '<span class="dominant-indicator">Dominant</span>' : ''}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            
+            function updateFooterStats() {
+                const footerStatsContainer = document.getElementById('footerStats');
+                const total = allResults.length;
+                
+                const validResults = allResults.filter(r => typeof r.confidence === 'number' && !isNaN(r.confidence));
+                const avgConfidence = validResults.length > 0 ? 
+                    Math.round(validResults.reduce((sum, r) => sum + r.confidence, 0) / validResults.length) : 0;
+                
+                footerStatsContainer.innerHTML = `
+                    <div class="footer-stat">
+                        <div class="stat-value">${total}</div>
+                        <div class="stat-label">Total Analyses</div>
+                    </div>
+                    <div class="footer-stat">
+                        <div class="stat-value">${avgConfidence}%</div>
+                        <div class="stat-label">Avg. Confidence</div>
+                    </div>
+                `;
+            }
+            
+            function updateNotifications() {
+                const notificationsContainer = document.getElementById('notificationsList');
+                const badgeElement = document.getElementById('notificationCount');
+                
+                let notifications = [];
+                
+                // Generate notifications based on analysis data
+                if (allResults.length === 0) {
+                    notifications.push({
+                        id: 1,
+                        title: "Welcome to NeuroScan",
+                        message: "Upload your first EEG file to get started",
+                        time: "Just now",
+                        type: "info",
+                        read: false
+                    });
+                } else {
+                    // Check for recent analyses
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    
+                    const todayAnalyses = allResults.filter(result => {
+                        const resultDate = new Date(result.analysisDate);
+                        resultDate.setHours(0, 0, 0, 0);
+                        return resultDate.getTime() === today.getTime();
+                    });
+                    
+                    if (todayAnalyses.length > 0) {
+                        notifications.push({
+                            id: 2,
+                            title: "Daily Analysis Update",
+                            message: `${todayAnalyses.length} analysis${todayAnalyses.length > 1 ? 'es' : ''} completed today`,
+                            time: "Today",
+                            type: "info",
+                            read: false
+                        });
+                    }
+                    
+                    // Check for abnormal results
+                    const abnormalResults = allResults.filter(r => r.resultType === 'abnormal');
+                    if (abnormalResults.length > 0) {
+                        notifications.push({
+                            id: 3,
+                            title: "Abnormal Cases Detected",
+                            message: `${abnormalResults.length} abnormal analysis${abnormalResults.length > 1 ? 'es' : ''} require review`,
+                            time: "Recent",
+                            type: "warning",
+                            read: false
+                        });
+                    }
+                    
+                    // Check for high confidence latest result
+                    if (latestResult && latestResult.confidence >= 90) {
+                        notifications.push({
+                            id: 4,
+                            title: "High Confidence Analysis",
+                            message: `Latest analysis achieved ${latestResult.confidence}% confidence score`,
+                            time: "Recent",
+                            type: "success",
+                            read: false
+                        });
+                    }
+                }
+                
+                const unreadCount = notifications.filter(n => !n.read).length;
+                badgeElement.textContent = unreadCount;
+                
+                notificationsContainer.innerHTML = notifications.map(notification => {
+                    return `
+                        <div class="notification-item ${notification.read ? '' : 'unread'}">
+                            <div class="notification-icon ${notification.type}">
+                                <i class="fas fa-${notification.type === 'success' ? 'check-circle' : 
+                                           notification.type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h3>${notification.title}</h3>
+                                <p>${notification.message}</p>
+                                <span class="notification-time">${notification.time}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                if (notifications.length === 0) {
+                    notificationsContainer.innerHTML = `
+                        <div class="notification-item">
+                            <div class="notification-icon info">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h3>No notifications</h3>
+                                <p>You have no new notifications</p>
+                                <span class="notification-time">-</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Helper functions
+            function animateCounter(elementId, targetValue) {
+                const element = document.getElementById(elementId);
+                if (!element) return;
+                
+                const currentText = element.textContent.replace('%', '');
+                let current = parseInt(currentText) || 0;
+                
+                if (current === targetValue) return;
+                
+                const increment = targetValue > current ? 1 : -1;
+                const stepTime = 20;
+                const totalSteps = Math.abs(targetValue - current);
+                
+                let step = 0;
+                
+                const update = () => {
+                    step++;
+                    current += increment;
+                    
+                    element.textContent = elementId.includes('Confidence') ? 
+                        current + '%' : current;
+                    
+                    if (step < totalSteps) {
+                        setTimeout(update, stepTime);
+                    } else {
+                        element.textContent = elementId.includes('Confidence') ? 
+                            targetValue + '%' : targetValue;
+                    }
+                };
+                
+                update();
+            }
+            
+            function getResultIcon(resultType) {
+                switch(resultType) {
+                    case 'normal': return 'fas fa-check-circle';
+                    case 'warning': return 'fas fa-exclamation-triangle';
+                    case 'abnormal': return 'fas fa-times-circle';
+                    default: return 'fas fa-question-circle';
+                }
+            }
+            
+            function getResultColor(resultType) {
+                switch(resultType) {
+                    case 'normal': return '#10b981';
+                    case 'warning': return '#f59e0b';
+                    case 'abnormal': return '#ef4444';
+                    default: return '#6b7280';
+                }
+            }
+            
+            function formatDate(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (error) {
+                    return 'Invalid Date';
+                }
+            }
+            
+            function formatDateShort(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric'
+                    });
+                } catch (error) {
+                    return 'Invalid Date';
+                }
+            }
+            
+            function getTimeAgo(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    const now = new Date();
+                    const diffMs = now - date;
+                    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                    
+                    if (diffHours < 1) return 'Just now';
+                    if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+                    
+                    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                    if (diffDays === 1) return 'Yesterday';
+                    if (diffDays < 7) return `${diffDays} days ago`;
+                    if (diffDays < 30) return `${Math.floor(diffDays / 7)} week${Math.floor(diffDays / 7) > 1 ? 's' : ''} ago`;
+                    
+                    const diffMonths = Math.floor(diffDays / 30);
+                    return `${diffMonths} month${diffMonths > 1 ? 's' : ''} ago`;
+                } catch (error) {
+                    return 'Unknown time';
+                }
+            }
+            
+            function getBandRange(band) {
+                const ranges = {
+                    'delta': '0.5-4 Hz',
+                    'theta': '4-8 Hz',
+                    'alpha': '8-12 Hz',
+                    'beta': '12-30 Hz',
+                    'gamma': '30-100 Hz'
+                };
+                return ranges[band] || '';
+            }
+            
+            function escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+            
+            function truncateText(text, maxLength) {
+                if (!text) return '';
+                if (text.length <= maxLength) return text;
+                return text.substring(0, maxLength) + '...';
+            }
+            
+            // Event listeners
+            function setupEventListeners() {
+                // Activity filtering
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const filter = this.getAttribute('data-filter');
+                        const activityItems = document.querySelectorAll('.activity-item');
+                        
+                        activityItems.forEach(item => {
+                            if (filter === 'all') {
+                                item.style.display = 'flex';
+                            } else {
+                                const hasStatus = item.classList.contains(`status-${filter}`);
+                                item.style.display = hasStatus ? 'flex' : 'none';
+                            }
+                        });
+                    });
+                });
+                
+                // Mark all notifications as read
+                const markReadBtn = document.querySelector('.mark-read-btn');
+                if (markReadBtn) {
+                    markReadBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        document.querySelectorAll('.notification-item.unread').forEach(item => {
+                            item.classList.remove('unread');
+                        });
+                        
+                        const notificationBadge = document.getElementById('notificationCount');
+                        if (notificationBadge) {
+                            notificationBadge.style.opacity = '0';
+                            setTimeout(() => {
+                                notificationBadge.textContent = '0';
+                                notificationBadge.style.opacity = '1';
+                            }, 300);
+                        }
+                        
+                        showMessage('All notifications marked as read', 'success');
+                    });
+                }
+                
+                // User menu dropdown
+                const userMenu = document.querySelector('.user-menu');
+                const dropdownMenu = document.querySelector('.dropdown-menu');
+                
+                if (userMenu && dropdownMenu) {
+                    userMenu.addEventListener('click', function(e) {
+                        dropdownMenu.classList.toggle('show');
+                        e.stopPropagation();
+                    });
+                    
+                    document.addEventListener('click', function() {
+                        dropdownMenu.classList.remove('show');
+                    });
+                }
+                
+                // Mobile menu toggle
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const nav = document.querySelector('.nav');
+                
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        nav.classList.toggle('active');
+                    });
+                }
+            }
+            
+            // View analysis details (simulated)
+            function viewAnalysisDetails(analysisDate) {
+                const result = allResults.find(r => r.analysisDate === analysisDate);
+                if (result) {
+                    showMessage(`Opening analysis details for ${result.fileName}`, 'info');
+                    // In a real app, this would navigate to a detailed view
+                    // For now, just show a message
+                }
+            }
+            
+            // Initialize
+            loadHistoryData();
+            setupEventListeners();
+            
+            // Update current year in footer
+            document.querySelector('.current-year').textContent = new Date().getFullYear();
+            
+            // Show welcome message on first visit
+            const firstVisit = !sessionStorage.getItem('dashboardVisited');
+            if (firstVisit) {
+                setTimeout(() => {
+                    const total = allResults.length;
+                    showMessage(`Welcome to NeuroScan Dashboard! ${total > 0 ? `Showing ${total} historical analyses.` : 'Start by uploading an EEG file.'}`, 'success');
+                    sessionStorage.setItem('dashboardVisited', 'true');
+                }, 1000);
+            }
+            
+            // Auto-refresh data every 30 seconds
+            setInterval(loadHistoryData, 30000);
+            
+            // Listen for storage events (when new predictions are added from other tabs)
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'analysisHistory' || e.key === 'lastEEGResult') {
+                    console.log('New prediction detected, refreshing data...');
+                    loadHistoryData();
+                    showMessage('New analysis result detected!', 'info');
+                }
+            });
+
+            // Show welcome message if we have results
+            setTimeout(() => {
+                if (allResults.length > 0) {
+                    showMessage(`Dashboard loaded with ${allResults.length} analysis results`, 'info');
+                }
+            }, 1000);
+        });
+        
+        // Function to show messages
+        function showMessage(message, type = 'info') {
+            // Remove any existing message
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button class="message-close"><i class="fas fa-times"></i></button>
+            `;
+            
+            // Style the message
+            const styles = {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '10000',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                maxWidth: '400px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.1)'
+            };
+            
+            // Set background color based on type
+            if (type === 'success') {
+                styles.backgroundColor = 'rgba(16, 185, 129, 0.9)';
+            } else if (type === 'error') {
+                styles.backgroundColor = 'rgba(239, 68, 68, 0.9)';
+            } else {
+                styles.backgroundColor = 'rgba(59, 130, 246, 0.9)';
+            }
+            
+            Object.assign(messageDiv.style, styles);
+            document.body.appendChild(messageDiv);
+            
+            // Close button functionality
+            const closeBtn = messageDiv.querySelector('.message-close');
+            closeBtn.addEventListener('click', () => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100px)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.remove();
+                    }
+                }, 300);
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateX(100px)';
+                    messageDiv.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

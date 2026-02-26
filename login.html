@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NeuroScan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body class="login-page">
+    <!-- Animated Background -->
+    <div class="login-background">
+        <div class="brain-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+        </div>
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon pulse">🧠</div>
+                <div>
+                    <div class="logo-text">NeuroScan</div>
+                    <div class="logo-subtitle">Brain Activity Analysis System</div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="login.html" class="nav-link active">Login</a>
+                <a href="register.html" class="nav-link">Register</a>
+                <a href="dashboard.html" class="btn btn-small btn-outline">Dashboard <i class="fas fa-arrow-right"></i></a>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="login-wrapper">
+                <!-- Left Side - Visual Section -->
+                <div class="login-visual">
+                    <div class="visual-container">
+                        <div class="brain-animation">
+                            <div class="brain-main">
+                                <div class="brain-lobe lobe-1"></div>
+                                <div class="brain-lobe lobe-2"></div>
+                                <div class="brain-lobe lobe-3"></div>
+                                <div class="brain-lobe lobe-4"></div>
+                                <div class="brain-center"></div>
+                            </div>
+                            <div class="neuron-connections">
+                                <div class="neuron neuron-1">
+                                    <div class="neuron-core"></div>
+                                    <div class="neuron-dendrites">
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                    </div>
+                                </div>
+                                <div class="neuron neuron-2">
+                                    <div class="neuron-core"></div>
+                                    <div class="neuron-dendrites">
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                    </div>
+                                </div>
+                                <div class="neuron neuron-3">
+                                    <div class="neuron-core"></div>
+                                    <div class="neuron-dendrites">
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                        <div class="dendrite"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="synapse-pulse"></div>
+                        </div>
+                        
+                        <div class="visual-text">
+                            <h2>Welcome Back to <span class="gradient-text">NeuroScan</span></h2>
+                            <p>Access advanced brain activity analysis tools and continue your research journey.</p>
+                        </div>
+                        
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-bolt feature-icon"></i>
+                                <span>Real-time EEG Analysis</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line feature-icon"></i>
+                                <span>Advanced Visualization</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt feature-icon"></i>
+                                <span>Secure & Private</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Login Form -->
+                <div class="login-form-container">
+                    <div class="form-card animated-card">
+                        <div class="form-header">
+                            <div class="form-logo">
+                                <div class="form-logo-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h1>NeuroScan <span class="logo-badge">AI</span></h1>
+                            </div>
+                            <p class="form-subtitle">Sign in to your account</p>
+                        </div>
+                        
+                        <form id="loginForm" class="login-form">
+                            <div class="input-group">
+                                <label for="email" class="input-label">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                                    <div class="input-icon-right">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="input-focus-line"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="password" class="input-label">
+                                    <i class="fas fa-key"></i> Password
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                                    <div class="input-icon-right">
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="input-focus-line"></div>
+                                <div class="password-strength">
+                                    <div class="strength-bar strength-1"></div>
+                                    <div class="strength-bar strength-2"></div>
+                                    <div class="strength-bar strength-3"></div>
+                                    <div class="strength-bar strength-4"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span class="checkmark"></span>
+                                    Remember me
+                                </label>
+                                <a href="#" class="forgot-link">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-login">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Sign In</span>
+                                <div class="btn-spinner">
+                                    <div class="spinner-dot"></div>
+                                    <div class="spinner-dot"></div>
+                                    <div class="spinner-dot"></div>
+                                </div>
+                            </button>
+                            
+                            
+                            <div class="form-footer">
+                                <p>Don't have an account? <a href="register.html" class="register-link">Create one now</a></p>
+                                
+                            </div>
+                        </form>
+                        
+                        <div class="security-info">
+                            <i class="fas fa-lock"></i>
+                            <span>Your data is secured with 256-bit encryption</span>
+                        </div>
+                    </div>
+                    
+                    <div class="login-tips">
+                        <div class="tip-card">
+                            <i class="fas fa-lightbulb tip-icon"></i>
+                            <h3>Quick Tip</h3>
+                            <p>Use your institutional email for enhanced features and priority support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">🧠</div>
+                        <div>
+                            <div class="logo-text">NeuroScan</div>
+                            <div class="logo-subtitle">Brain Activity Analysis System</div>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Advanced EEG analysis platform for researchers and clinicians worldwide.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="entereegvalues.html">Enter EEG Values</a></li>
+                        <li><a href="history.html">Result History</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="login.html" class="active">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="#">Forgot Password</a></li>
+                        <li><a href="#">Account Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; <span class="current-year">2023</span> NeuroScan. For academic demonstration only.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Login page specific animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password toggle functionality
+            const passwordToggle = document.querySelector('.password-toggle');
+            const passwordInput = document.getElementById('password');
+            
+            if (passwordToggle && passwordInput) {
+                passwordToggle.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+            }
+            
+            // Password strength indicator
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    const strengthBars = document.querySelectorAll('.strength-bar');
+                    
+                    // Reset all bars
+                    strengthBars.forEach(bar => bar.classList.remove('active'));
+                    
+                    // Calculate strength
+                    let strength = 0;
+                    if (password.length > 0) strength = 1;
+                    if (password.length >= 6) strength = 2;
+                    if (password.length >= 8 && /[A-Z]/.test(password)) strength = 3;
+                    if (password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) strength = 4;
+                    
+                    // Activate bars based on strength
+                    for (let i = 0; i < strength; i++) {
+                        strengthBars[i].classList.add('active');
+                    }
+                });
+            }
+            
+            // Form submission animation
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = document.querySelector('.btn-login');
+            const btnSpinner = document.querySelector('.btn-spinner');
+            
+            if (loginForm && loginBtn) {
+                loginForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+
+                    // Basic validation
+                    if (!email || !password) {
+                        showMessage('Please fill in all fields', 'error');
+                        return;
+                    }
+
+                    // Show loading spinner
+                    loginBtn.classList.add('loading');
+                    btnSpinner.style.display = 'flex';
+
+                    try {
+                        const response = await fetch('/api/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            // Success
+                            loginBtn.classList.remove('loading');
+                            btnSpinner.style.display = 'none';
+
+                            // Store user data in localStorage for frontend use
+                            localStorage.setItem('userEmail', data.user.email);
+                            localStorage.setItem('userName', data.user.fullName);
+
+                            // Show success animation
+                            document.getElementById('email').classList.add('success');
+                            document.getElementById('password').classList.add('success');
+
+                            // Show success message
+                            showMessage('Login successful! Redirecting to dashboard...', 'success');
+
+                            // Redirect after delay
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1500);
+                        } else {
+                            // Error
+                            loginBtn.classList.remove('loading');
+                            btnSpinner.style.display = 'none';
+                            showMessage(data.error || 'Login failed', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Login error:', error);
+                        loginBtn.classList.remove('loading');
+                        btnSpinner.style.display = 'none';
+                        showMessage('Network error. Please try again.', 'error');
+                    }
+                });
+            }
+            
+            // Social login buttons
+            const socialButtons = document.querySelectorAll('.social-btn');
+            socialButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const provider = this.classList.contains('google-btn') ? 'Google' : 
+                                    this.classList.contains('microsoft-btn') ? 'Microsoft' : 'GitHub';
+                    
+                    showMessage(`${provider} login would be implemented in a real application`, 'info');
+                    
+                    // Add ripple effect
+                    const ripple = document.createElement('div');
+                    ripple.classList.add('ripple');
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+            
+            // Input focus effects
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.nextElementSibling.classList.add('active');
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.nextElementSibling.classList.remove('active');
+                    }
+                });
+                
+                // Real-time validation for email
+                if (input.type === 'email') {
+                    input.addEventListener('input', function() {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        const isValid = emailRegex.test(this.value);
+                        const checkIcon = this.parentElement.querySelector('.fa-check-circle');
+                        
+                        if (isValid) {
+                            checkIcon.style.opacity = '1';
+                            checkIcon.style.color = '#10b981';
+                        } else {
+                            checkIcon.style.opacity = '0.3';
+                            checkIcon.style.color = '#94a3b8';
+                        }
+                    });
+                }
+            });
+            
+            // Animated background particles
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                particle.style.animationDelay = `${index * 0.5}s`;
+            });
+            
+            // Brain animation interaction
+            const brainLobes = document.querySelectorAll('.brain-lobe');
+            brainLobes.forEach(lobe => {
+                lobe.addEventListener('mouseenter', function() {
+                    brainLobes.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('.nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                });
+            }
+            
+            // Add floating animation to shapes
+            const shapes = document.querySelectorAll('.floating-shape');
+            shapes.forEach((shape, index) => {
+                shape.style.animationDelay = `${index * 2}s`;
+            });
+            
+            // Add wave animations
+            const waves = document.querySelectorAll('.wave');
+            waves.forEach((wave, index) => {
+                wave.style.animationDelay = `${index * 1.5}s`;
+            });
+            
+            // Neuron animation
+            const neurons = document.querySelectorAll('.neuron');
+            neurons.forEach((neuron, index) => {
+                neuron.style.animationDelay = `${index * 0.8}s`;
+                
+                // Add pulse to dendrites
+                const dendrites = neuron.querySelectorAll('.dendrite');
+                dendrites.forEach((dendrite, dIndex) => {
+                    dendrite.style.animationDelay = `${index * 0.8 + dIndex * 0.2}s`;
+                });
+            });
+        });
+        
+        // Show message function
+        function showMessage(message, type = 'info') {
+            // Remove any existing message
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button class="message-close"><i class="fas fa-times"></i></button>
+            `;
+            
+            // Style the message based on type
+            const styles = {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '10000',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                maxWidth: '400px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.1)'
+            };
+            
+            // Set background color based on type
+            if (type === 'success') {
+                styles.backgroundColor = 'rgba(16, 185, 129, 0.9)';
+            } else if (type === 'error') {
+                styles.backgroundColor = 'rgba(239, 68, 68, 0.9)';
+            } else {
+                styles.backgroundColor = 'rgba(59, 130, 246, 0.9)';
+            }
+            
+            // Apply styles
+            Object.assign(messageDiv.style, styles);
+            
+            // Add to page
+            document.body.appendChild(messageDiv);
+            
+            // Add close button functionality
+            const closeBtn = messageDiv.querySelector('.message-close');
+            closeBtn.addEventListener('click', () => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100px)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.remove();
+                    }
+                }, 300);
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateX(100px)';
+                    messageDiv.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
